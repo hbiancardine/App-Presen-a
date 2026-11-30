@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>App Presença — Appai</title>
+  <link rel="stylesheet" href="_ds/appai-design-system-1848e707-41e0-4c89-af15-ec8f02954d15/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/appai-design-system-1848e707-41e0-4c89-af15-ec8f02954d15/tokens/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/appai-design-system-1848e707-41e0-4c89-af15-ec8f02954d15/tokens/fig-typography.css">
+  <link rel="stylesheet" href="_ds/appai-design-system-1848e707-41e0-4c89-af15-ec8f02954d15/components/fig-assets.css">
+  <link rel="stylesheet" href="_ds/appai-design-system-1848e707-41e0-4c89-af15-ec8f02954d15/styles.css">
+  <script src="_ds/appai-design-system-1848e707-41e0-4c89-af15-ec8f02954d15/_ds_bundle.js"></script>
+  <style>
+    html,body{margin:0;background:var(--neutral-200);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--brand-primary-500)} a:hover{color:var(--brand-primary-600)}
+    *{box-sizing:border-box}
+    input,textarea,select{font-family:Inter,sans-serif}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes scanline{0%{top:8%}50%{top:88%}100%{top:8%}}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px">
+  <div data-screen-label="App Presença" style="position:relative;width:393px;height:852px;border-radius:32px;overflow:hidden;background:var(--neutral-0);box-shadow:0 0 0 1px var(--neutral-400),0 1px 4px rgba(0,0,0,0.05);flex-shrink:0">
+
+    <!-- STATUS BAR -->
+    <div style="position:absolute;left:0;top:0;width:100%;height:59px;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 33px 0 45px;pointer-events:none;color:{{ statusColor }}">
+      <span style="font-family:Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:-0.4px">9:41</span>
+      <div style="display:flex;align-items:center;gap:6px">
+        <div style="display:flex;align-items:flex-end;gap:2px;height:12px">
+          <span style="width:3px;height:4px;border-radius:1px;background:currentColor"></span>
+          <span style="width:3px;height:6px;border-radius:1px;background:currentColor"></span>
+          <span style="width:3px;height:9px;border-radius:1px;background:currentColor"></span>
+          <span style="width:3px;height:12px;border-radius:1px;background:currentColor"></span>
+        </div>
+        <div style="width:25px;height:12px;border-radius:3px;border:1px solid currentColor;padding:1px;opacity:0.9"><div style="width:80%;height:100%;border-radius:1.5px;background:currentColor"></div></div>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <sc-if value="{{ is.login }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Login" style="position:absolute;inset:0;display:flex;flex-direction:column;background:var(--neutral-0)">
+        <div role="img" aria-label="Appai" style="height:265px;flex-shrink:0;border-radius:0 0 16px 16px;background:url(assets/login-hero.png) center/cover no-repeat,var(--brand-primary-500)"></div>
+        <div style="flex:1;display:flex;flex-direction:column;padding:48px 24px 35px">
+          <h1 style="margin:0 0 32px;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:28px;line-height:1.25;color:var(--brand-primary-500)">Faça seu Login!</h1>
+          <div style="display:flex;flex-direction:column;gap:24px">
+            <label style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-weight:600;font-size:14px;color:var(--neutral-900)">Matrícula, CPF ou CNPJ</span>
+              <input value="{{ user }}" onChange="{{ onUser }}" placeholder="Digite aqui..." style="height:48px;border-radius:8px;border:1px solid {{ userBorder }};padding:0 16px;font-size:14px;font-weight:500;color:var(--neutral-900);outline:none;background:var(--neutral-0)">
+            </label>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <label style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-weight:600;font-size:14px;color:var(--neutral-900)">Senha</span>
+                <div style="height:48px;border-radius:8px;border:1px solid {{ passBorder }};display:flex;align-items:center;gap:8px;padding:0 12px 0 16px">
+                  <input type="{{ passType }}" value="{{ pass }}" onChange="{{ onPass }}" onKeyDown="{{ onLoginKey }}" placeholder="Digite sua senha" style="flex:1;min-width:0;border:none;outline:none;font-size:14px;font-weight:500;color:var(--neutral-900);background:transparent">
+                  <button type="button" onClick="{{ togglePass }}" aria-label="Mostrar senha" style="width:32px;height:32px;border:none;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--neutral-800)">
+                    <sc-if value="{{ showPass }}" hint-placeholder-val="{{ false }}"><img src="assets/icons/visibility.svg" alt="" style="width:22px;height:22px;flex-shrink:0;display:block"></sc-if><sc-if value="{{ hidePass }}" hint-placeholder-val="{{ true }}"><img src="assets/icons/visibility_off.svg" alt="" style="width:22px;height:22px;flex-shrink:0;display:block"></sc-if>
+                  </button>
+                </div>
+              </label>
+              <sc-if value="{{ loginErr }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size:12px;font-weight:500;color:var(--status-error-500);margin-top:-8px">Preencha a matrícula, CPF ou CNPJ e a senha para entrar.</span>
+              </sc-if>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <div onClick="{{ toggleKeep }}" style="display:flex;align-items:center;gap:6px;cursor:pointer">
+                  <x-import component-from-global-scope="AppaiDesignSystem_1848e7.CheckboxBase" checked="{{ keepType }}" indeterminate="off" hint-size="20px,20px"></x-import>
+                  <span style="font-weight:600;font-size:12px;color:var(--neutral-900);white-space:nowrap">Mantenha-me conectado</span>
+                </div>
+                <a href="#" onClick="{{ noop }}" style="font-weight:600;font-size:12px;color:var(--neutral-800);white-space:nowrap">Esqueceu sua senha?</a>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1"></div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div onClick="{{ doLogin }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Entrar" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+            <div onClick="{{ ssoLogin }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Acesso APPAI" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- TERMOS -->
+    <sc-if value="{{ is.termos }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Termos de Uso" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="flex:1;overflow-y:auto;padding:16px 24px 24px">
+          <div style="display:flex;justify-content:center;padding:8px 0 24px"><img src="assets/appai-logo-simplificada.svg" alt="Appai" style="height:48px"></div>
+          <h1 style="margin:0 0 16px;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:24px;line-height:1.25;color:var(--brand-primary-500)">Termos de Uso</h1>
+          <sc-for list="{{ termsParas }}" as="p" hint-placeholder-count="4">
+            <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:var(--neutral-800);text-wrap:pretty">{{ p }}</p>
+          </sc-for>
+          <div onClick="{{ toggleTerms }}" style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:16px">
+            <x-import component-from-global-scope="AppaiDesignSystem_1848e7.CheckboxBase" checked="{{ termsType }}" indeterminate="off" hint-size="20px,20px"></x-import>
+            <span style="font-weight:600;font-size:14px;color:var(--neutral-900)">Li e aceito os Termos de Uso</span>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--neutral-400);padding:16px 24px 35px">
+          <div onClick="{{ acceptTerms }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Avançar" state="{{ termsBtnState }}" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- EVENTOS -->
+    <sc-if value="{{ is.eventos }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Seus Eventos" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:82px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;justify-content:space-between;padding:16px 24px">
+          <img src="assets/appai-logo-simplificada.svg" alt="Appai" style="height:32px;width:70px;object-fit:contain;object-position:left">
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Seus Eventos</span>
+          <button type="button" onClick="{{ logout }}" aria-label="Sair" style="width:70px;height:40px;border:none;background:transparent;cursor:pointer;display:flex;justify-content:flex-end;align-items:center;color:var(--neutral-800);padding:0">
+            <img src="assets/icons/logout.svg" alt="" style="width:24px;height:24px;flex-shrink:0;display:block">
+          </button>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:18px 24px 35px;display:flex;flex-direction:column;gap:16px">
+          <div style="height:46px;border-radius:999px;background:var(--brand-primary-100);display:flex;gap:8px;padding:8px;flex-shrink:0">
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+              <button type="button" onClick="{{ t.onClick }}" style="flex:1;border:none;border-radius:999px;cursor:pointer;font-family:Inter,sans-serif;font-weight:600;font-size:14px;background:{{ t.bg }};color:{{ t.color }}">{{ t.label }}</button>
+            </sc-for>
+          </div>
+          <sc-for list="{{ visibleEvents }}" as="ev" hint-placeholder-count="2">
+            <div onClick="{{ ev.onClick }}" style="border-radius:8px;border:1px solid var(--neutral-400);overflow:hidden;flex-shrink:0;cursor:{{ ev.cursor }};background:var(--neutral-0)">
+              <div style="padding:16px;opacity:{{ ev.opacity }}"><span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:18px;color:var(--neutral-900)">{{ ev.title }}</span></div>
+              <div style="height:194px;background:url({{ ev.img }}) center/cover no-repeat;opacity:{{ ev.opacity }}"></div>
+              <div style="padding:20px 16px;display:flex;flex-direction:column;gap:14px">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:500;color:var(--neutral-800);opacity:{{ ev.opacity }}"><span>{{ ev.date }}</span><span>•</span><span>{{ ev.time }}</span><span>•</span><span>{{ ev.place }}</span></div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <span style="width:8px;height:8px;border-radius:50%;background:{{ ev.statusColor }};flex-shrink:0"></span>
+                  <span style="font-weight:600;font-size:14px;color:{{ ev.statusColor }};white-space:nowrap">{{ ev.statusText }}</span>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ noEvents }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:64px 16px;text-align:center;display:flex;flex-direction:column;gap:8px">
+              <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Nenhum evento para amanhã</span>
+              <span style="font-size:14px;color:var(--neutral-800)">Os eventos aparecem aqui quando forem liberados para você.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- EVENTO ABERTO -->
+    <sc-if value="{{ is.evento }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Evento Aberto" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px">
+          <button type="button" onClick="{{ goEventos }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button>
+          <span style="flex:1;text-align:center;margin-right:48px;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900)">{{ event.title }}</span>
+        </div>
+        <div style="height:221px;flex-shrink:0;background:url({{ event.img }}) center/cover no-repeat"></div>
+        <div style="padding:32px 24px 0;display:flex;flex-direction:column;align-items:center;gap:16px">
+          <div style="display:flex;gap:10px;align-items:center;font-size:16px;font-weight:500;color:var(--neutral-800);white-space:nowrap"><span>{{ event.date }}</span><span>•</span><span>{{ event.time }}</span><span>•</span><span>{{ event.place }}</span></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="width:10px;height:10px;border-radius:50%;background:var(--status-success-500)"></span>
+            <span style="font-weight:600;font-size:16px;color:var(--status-success-500);white-space:nowrap">{{ event.statusText }}</span>
+          </div>
+        </div>
+        <div style="flex:1"></div>
+        <div style="padding:0 24px 35px;display:flex;flex-direction:column;gap:16px">
+          <div onClick="{{ goScanner }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="{{ copy.primaryAction }}" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+          <div onClick="{{ goTotais }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Totalizadores" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- SCANNER QR -->
+    <sc-if value="{{ is.scanner }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Ler QR Code" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px;background:url(assets/camera-qr.png) 52.6% 0%/352% 108% no-repeat,var(--neutral-900)">
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.55)"></div>
+        <div style="position:relative;height:82px;display:flex;align-items:center;justify-content:space-between;padding:16px 24px">
+          <button type="button" onClick="{{ goEvento }}" aria-label="Voltar" style="width:40px;height:40px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-0)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block;filter:invert(1)"></button>
+          <div style="display:flex;align-items:center;gap:24px">
+            <button type="button" onClick="{{ goTotais }}" style="border:none;background:transparent;cursor:pointer;font-family:Inter,sans-serif;font-weight:600;font-size:16px;color:var(--neutral-0);padding:8px 0">Totalizadores</button>
+            <button type="button" onClick="{{ logout }}" aria-label="Sair" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:var(--neutral-0)"><img src="assets/icons/logout.svg" alt="" style="width:24px;height:24px;flex-shrink:0;display:block;filter:invert(1)"></button>
+          </div>
+        </div>
+        <h1 style="position:relative;margin:56px 40px 0;text-align:center;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:32px;line-height:1.25;color:var(--neutral-0);text-wrap:balance">{{ copy.scanTitle }}</h1>
+        <div style="position:relative;flex:1;display:flex;align-items:center;justify-content:center">
+          <button type="button" onClick="{{ scan }}" aria-label="Simular leitura do QR Code" style="position:relative;width:250px;height:250px;border:none;background:transparent;cursor:pointer;padding:0">
+            <span style="position:absolute;left:0;top:0;width:66px;height:66px;border-left:4px solid var(--neutral-0);border-top:4px solid var(--neutral-0);border-radius:16px 0 0 0"></span>
+            <span style="position:absolute;right:0;top:0;width:66px;height:66px;border-right:4px solid var(--neutral-0);border-top:4px solid var(--neutral-0);border-radius:0 16px 0 0"></span>
+            <span style="position:absolute;left:0;bottom:0;width:66px;height:66px;border-left:4px solid var(--neutral-0);border-bottom:4px solid var(--neutral-0);border-radius:0 0 0 16px"></span>
+            <span style="position:absolute;right:0;bottom:0;width:66px;height:66px;border-right:4px solid var(--neutral-0);border-bottom:4px solid var(--neutral-0);border-radius:0 0 16px 0"></span>
+            {{ scanLine }}
+            <img src="assets/icons/qr.svg" alt="" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;filter:invert(1);opacity:0.85">
+          </button>
+        </div>
+        <p style="position:relative;margin:0 0 20px;text-align:center;font-size:14px;color:var(--neutral-0)">Toque na área para simular a leitura</p>
+        <div style="position:relative;padding:0 24px 35px">
+          <button type="button" onClick="{{ goBusca }}" style="width:100%;height:48px;border-radius:999px;border:1px solid var(--brand-primary-500);background:rgba(51,51,51,0.6);color:var(--neutral-0);font-family:Inter,sans-serif;font-weight:600;font-size:16px;cursor:pointer">Pesquisar por CPF ou Matrícula</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- BUSCA -->
+    <sc-if value="{{ is.busca }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Busca" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px">
+          <button type="button" onClick="{{ goScanner }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button>
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ copy.buscaTitle }}</span>
+        </div>
+        <div style="padding:32px 24px;display:flex;flex-direction:column;gap:12px">
+          <label style="display:flex;flex-direction:column;gap:12px">
+            <span style="font-weight:600;font-size:14px;color:var(--neutral-800)">Busque pela Matrícula ou CPF</span>
+            <div style="height:48px;border-radius:8px;border:1px solid var(--neutral-400);display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;background:var(--neutral-0)">
+              <img src="assets/icons/search.svg" alt="" style="width:24px;height:24px;flex-shrink:0;display:block">
+              <input value="{{ query }}" onChange="{{ onQuery }}" onKeyDown="{{ onQueryKey }}" inputmode="numeric" placeholder="Digite a matrícula ou CPF" style="flex:1;min-width:0;border:none;outline:none;font-size:16px;color:var(--neutral-900);background:transparent">
+              <button type="button" onClick="{{ search }}" style="height:34px;padding:0 14px;border:none;border-radius:999px;background:var(--brand-primary-500);color:var(--neutral-0);font-family:Inter,sans-serif;font-weight:600;font-size:14px;cursor:pointer">Buscar</button>
+            </div>
+          </label>
+          <sc-if value="{{ showTestData }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <span style="font-size:12px;color:var(--neutral-800)">Dados de teste:</span>
+              <sc-for list="{{ testData }}" as="d" hint-placeholder-count="3">
+                <button type="button" onClick="{{ d.onClick }}" style="border:1px solid var(--neutral-400);background:var(--neutral-50);border-radius:999px;padding:4px 10px;font-family:Inter,sans-serif;font-size:12px;color:var(--neutral-900);cursor:pointer">{{ d.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <sc-if value="{{ notFound }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:40px 32px;text-align:center;display:flex;flex-direction:column;gap:16px">
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:32px;line-height:1.25;color:var(--status-error-500)">Associado não<br>Encontrado</span>
+            <span style="font-size:16px;font-weight:500;line-height:1.4;color:var(--neutral-800);text-wrap:pretty">Por favor, verifique a digitação do CPF ou Matrícula e tente novamente.</span>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- FAMÍLIA -->
+    <sc-if value="{{ is.familia }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Marcar Presença - Família" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px">
+          <button type="button" onClick="{{ goBusca }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button>
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ copy.familiaTitle }}</span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding-bottom:24px">
+          <div style="padding:24px 24px 8px;display:flex;flex-direction:column;gap:20px">
+            <span style="text-align:center;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:22px;color:var(--neutral-900)">{{ copy.familiaHeading }}</span>
+            <span style="font-size:15px;line-height:1.45;color:var(--neutral-800);text-wrap:pretty">{{ copy.familiaHelp }}</span>
+          </div>
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+            <div>
+              <div style="padding:20px 24px 12px;font-weight:600;font-size:15px;color:var(--neutral-900)">{{ g.setor }}</div>
+              <sc-for list="{{ g.members }}" as="m" hint-placeholder-count="2">
+                <div style="border-top:1px solid var(--neutral-400);border-bottom:1px solid var(--neutral-400);margin-top:-1px">
+                  <div style="height:63px;display:flex;align-items:center;gap:10px;padding:0 24px">
+                    <button type="button" onClick="{{ m.onExpand }}" aria-label="Detalhes" style="width:28px;height:28px;border:none;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--neutral-900)"><img src="assets/icons/expand_more.svg" alt="" style="width:26px;height:26px;flex-shrink:0;display:block;transform:rotate({{ m.rot }})"></button>
+                    <sc-if value="{{ m.titular }}" hint-placeholder-val="{{ false }}">
+                      <span style="width:24px;height:24px;border-radius:999px;background:var(--neutral-200);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--neutral-900);flex-shrink:0">T</span>
+                    </sc-if>
+                    <span onClick="{{ m.onExpand }}" style="font-weight:600;font-size:15px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;cursor:pointer">{{ m.name }}</span>
+                    <sc-if value="{{ m.diferenciado }}" hint-placeholder-val="{{ false }}">
+                      <img title="Ingresso diferenciado" src="assets/icons/ticket.svg" alt="" style="width:20px;height:20px;flex-shrink:0;display:block">
+                    </sc-if>
+                    <sc-if value="{{ m.pcd }}" hint-placeholder-val="{{ false }}">
+                      <img title="PCD" src="assets/icons/accessible.svg" alt="" style="width:20px;height:20px;flex-shrink:0;display:block">
+                      <span style="min-width:22px;height:22px;border-radius:999px;background:var(--neutral-200);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--neutral-900);flex-shrink:0">{{ m.acompanhantes }}</span>
+                    </sc-if>
+                    <div style="flex:1"></div>
+                    <div onClick="{{ m.onToggle }}" style="cursor:pointer;display:flex;flex-shrink:0">
+                      <x-import component-from-global-scope="AppaiDesignSystem_1848e7.SwitchBase" active="{{ m.switchType }}" hint-size="44px,24px"></x-import>
+                    </div>
+                  </div>
+                  <sc-if value="{{ m.expanded }}" hint-placeholder-val="{{ false }}">
+                    <div style="padding:0 24px 16px 62px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px">
+                      <span style="color:var(--neutral-800)">Matrícula</span><span style="font-weight:600;color:var(--neutral-900)">{{ m.matricula }}</span>
+                      <span style="color:var(--neutral-800)">Vínculo</span><span style="font-weight:600;color:var(--neutral-900)">{{ m.vinculo }}</span>
+                      <span style="color:var(--neutral-800)">Ingresso</span><span style="font-weight:600;color:var(--neutral-900)">{{ m.ingresso }}</span>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+          <div style="padding:24px 24px 0">
+            <div onClick="{{ goOcorrencia }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Reportar Ocorrência" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--neutral-400);padding:16px 24px 35px;display:flex;flex-direction:column;gap:8px">
+          <span style="text-align:center;font-size:13px;color:var(--neutral-800)">{{ selectedLabel }}</span>
+          <div onClick="{{ confirmFamily }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="{{ copy.familiaCta }}" state="{{ familyBtnState }}" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- KIT INDIVIDUAL -->
+    <sc-if value="{{ is.kit }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Retirada Individual" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px">
+          <button type="button" onClick="{{ goBusca }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button>
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Retirada Individual - Resultado</span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-weight:600;font-size:14px;color:var(--neutral-800)">Resultado da Pesquisa</span>
+            <span style="font-size:14px;font-style:italic;color:var(--neutral-800)">Pesquisado: {{ query }}</span>
+          </div>
+          <div style="height:38px;border-radius:8px;background:var(--neutral-200);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:var(--neutral-900)">Individual</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+            <div style="width:164px;height:164px;border-radius:16px;background:url({{ person.photo }}) center/cover no-repeat,var(--neutral-200)"></div>
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:22px;color:var(--brand-primary-500)">{{ person.name }}</span>
+            <span style="font-size:14px;color:var(--neutral-800)">Matrícula: <b style="color:var(--neutral-900)">{{ person.matricula }}</b></span>
+          </div>
+          <div style="border:1px solid var(--neutral-400);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px">
+            <span style="font-weight:600;font-size:16px;color:var(--neutral-900)">Itens para Retirar</span>
+            <sc-for list="{{ kitItems }}" as="k" hint-placeholder-count="3">
+              <div style="display:flex;justify-content:space-between;font-size:16px;color:var(--neutral-900)"><span>{{ k.item }}</span><span style="font-weight:600;color:var(--brand-primary-500)">{{ k.qty }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="padding:16px 24px 35px">
+          <div onClick="{{ deliverKit }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Entregar Kit" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- PRESENÇA CONFIRMADA -->
+    <sc-if value="{{ is.confirmado }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Presença Confirmada" style="position:absolute;inset:0;display:flex;flex-direction:column">
+        <div style="height:147px;flex-shrink:0;background:var(--status-success-500);display:flex;align-items:flex-end;justify-content:center;padding-bottom:30px">
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:28px;color:var(--neutral-0)">Presença Confirmada</span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:28px 24px 24px;display:flex;flex-direction:column;gap:8px">
+          <span style="text-align:center;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:22px;color:var(--neutral-900)">{{ viaLabel }}</span>
+          <sc-if value="{{ alreadyConfirmed }}" hint-placeholder-val="{{ false }}">
+            <div style="border-radius:8px;background:var(--status-warning-100);color:var(--status-warning-700);font-size:13px;font-weight:600;padding:10px 12px;text-align:center">Presença já registrada anteriormente às {{ confirmedAt }}</div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 0 8px">
+            <div style="width:164px;height:164px;border-radius:16px;background:url({{ person.photo }}) center/cover no-repeat,var(--neutral-200)"></div>
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:22px;color:var(--brand-primary-500)">{{ person.name }}</span>
+            <div style="display:flex;gap:16px;font-size:14px;color:var(--neutral-800)">
+              <span>Matrícula: <b style="color:var(--neutral-900)">{{ person.matricula }}</b></span>
+              <span>PCD?: <b style="color:var(--neutral-900)">{{ person.pcdLabel }}</b></span>
+            </div>
+          </div>
+          <sc-for list="{{ person.tags }}" as="tag" hint-placeholder-count="4">
+            <div style="min-height:38px;border-radius:8px;background:var(--neutral-200);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:15px;color:var(--neutral-900);text-align:center;padding:8px">{{ tag }}</div>
+          </sc-for>
+          <div onClick="{{ goOcorrencia }}" style="cursor:pointer;display:flex;margin-top:8px"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Reportar Ocorrência" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+        <div style="border-top:1px solid var(--neutral-400);padding:16px 24px 35px">
+          <div onClick="{{ backToStart }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Voltar ao Início" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- OCORRÊNCIA -->
+    <sc-if value="{{ is.ocorrencia }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Reportar Ocorrência" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px">
+          <button type="button" onClick="{{ backFromOcc }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button>
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Reportar uma Ocorrência</span>
+        </div>
+        <div style="flex:1;padding:24px;display:flex;flex-direction:column;gap:24px">
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-weight:600;font-size:14px;color:var(--neutral-800)">Motivo da Ocorrência</span>
+            <div style="position:relative;height:48px">
+              <select value="{{ occMotivo }}" onChange="{{ onMotivo }}" style="appearance:none;-webkit-appearance:none;width:100%;height:48px;border-radius:8px;border:1px solid var(--neutral-400);padding:0 56px 0 16px;font-size:15px;color:{{ motivoColor }};background:var(--neutral-0);outline:none;cursor:pointer">
+                <option value="">Selecione</option>
+                <sc-for list="{{ motivos }}" as="mo" hint-placeholder-count="4"><option value="{{ mo }}">{{ mo }}</option></sc-for>
+              </select>
+              <span style="position:absolute;right:0;top:12px;bottom:12px;width:48px;border-left:1px solid var(--neutral-400);display:flex;align-items:center;justify-content:center;pointer-events:none"><img src="assets/icons/expand_more.svg" alt="" style="width:24px;height:24px;flex-shrink:0;display:block"></span>
+            </div>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-weight:600;font-size:14px;color:var(--neutral-800)">Descrição da Ocorrência</span>
+            <textarea value="{{ occDesc }}" onChange="{{ onDesc }}" maxlength="300" placeholder="Digite aqui..." style="height:144px;resize:none;border-radius:8px;border:1px solid var(--neutral-400);padding:14px 16px;font-size:15px;line-height:1.4;color:var(--neutral-900);outline:none"></textarea>
+            <span style="align-self:flex-end;font-size:12px;color:var(--neutral-800)">{{ descCount }}/300</span>
+          </label>
+        </div>
+        <div style="padding:16px 24px 35px">
+          <div onClick="{{ submitOcc }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Reportar Ocorrência" state="{{ occBtnState }}" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- TOTALIZADORES -->
+    <sc-if value="{{ is.totais }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Totalizadores" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px">
+          <button type="button" onClick="{{ backFromTotais }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button>
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Totalizadores</span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:28px 24px 35px;display:flex;flex-direction:column;gap:28px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Total de Participantes</span>
+            <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:500;color:var(--neutral-800)"><span>Inscritos:</span><span style="font-weight:600;color:var(--brand-primary-500)">{{ totals.inscritos }}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:500;color:var(--neutral-800)"><span>Presentes:</span><span style="font-weight:600;color:var(--brand-primary-500)">{{ totals.presentes }}</span></div>
+            <div style="height:8px;border-radius:999px;background:var(--neutral-200);overflow:hidden"><div style="height:100%;width:{{ totals.pct }};background:var(--brand-primary-500);border-radius:999px;transition:width .4s"></div></div>
+          </div>
+          <div style="border-radius:8px;box-shadow:0px 1px 4px rgba(0,0,0,0.05);border:1px solid var(--neutral-200);padding:8px 16px;display:flex;flex-direction:column">
+            <sc-for list="{{ totals.cats }}" as="c" hint-placeholder-count="3">
+              <div style="padding:14px 0;border-bottom:1px solid var(--neutral-200);display:flex;flex-direction:column;gap:10px">
+                <span style="font-weight:600;font-size:15px;color:var(--neutral-900)">{{ c.label }}</span>
+                <div style="display:grid;grid-template-columns:1fr 1fr;font-size:15px;color:var(--neutral-800)">
+                  <span>Inscritos: <b style="color:var(--brand-primary-500)">{{ c.inscritos }}</b></span>
+                  <span>Presentes: <b style="color:var(--brand-primary-500)">{{ c.presentes }}</b></span>
+                </div>
+              </div>
+            </sc-for>
+            <div style="padding:14px 0 6px;display:flex;justify-content:space-between;font-weight:600;font-size:15px;color:var(--neutral-900)"><span>PCD</span><span style="color:var(--brand-primary-500)">{{ totals.pcdTotal }}</span></div>
+            <sc-for list="{{ totals.pcd }}" as="c" hint-placeholder-count="2">
+              <div style="padding:12px 0;border-top:1px solid var(--neutral-200);display:flex;flex-direction:column;gap:8px;font-size:15px">
+                <span style="font-weight:600;color:var(--neutral-800)">{{ c.label }}</span>
+                <div style="display:flex;justify-content:space-between;color:var(--neutral-900)"><span>Inscritos:</span><b style="color:var(--brand-primary-500)">{{ c.inscritos }}</b></div>
+                <div style="display:flex;justify-content:space-between;color:var(--neutral-800)"><span>Presentes:</span><b style="color:var(--brand-primary-500)">{{ c.presentes }}</b></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- MODAL: TIPO DE RETIRADA -->
+    <sc-if value="{{ kitPick }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:40;background:rgba(35,39,51,0.55);display:flex;align-items:center;justify-content:center;padding:24px" onClick="{{ closeKitPick }}">
+        <div onClick="{{ stop }}" style="width:100%;border-radius:16px;background:var(--neutral-0);overflow:hidden">
+          <div style="padding:24px;border-bottom:1px solid var(--neutral-400);text-align:center;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:24px;color:var(--brand-primary-500)">Selecione o tipo de Retirada</div>
+          <div style="padding:24px;display:flex;flex-direction:column;gap:16px">
+            <div onClick="{{ pickIndividual }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Individual" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+            <div onClick="{{ pickFamiliar }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Familiar" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- MODAL: SUCESSO / ERRO -->
+    <sc-if value="{{ hasModal }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:40;background:rgba(35,39,51,0.55);display:flex;align-items:center;justify-content:center;padding:24px">
+        <div style="width:100%;border-radius:24px;background:var(--neutral-0);overflow:hidden;display:flex;flex-direction:column">
+          <div style="height:150px;background:{{ modal.tint }};border-radius:0 0 50% 50% / 0 0 28px 28px;display:flex;align-items:center;justify-content:center">
+            <sc-if value="{{ modal.isError }}" hint-placeholder-val="{{ false }}"><span style="width:76px;height:76px;border-radius:999px;background:var(--status-error-500);display:flex;align-items:center;justify-content:center"><img src="assets/icons/close.svg" alt="" style="width:44px;height:44px;filter:invert(1)"></span></sc-if><sc-if value="{{ modal.isSuccess }}" hint-placeholder-val="{{ true }}"><span style="width:76px;height:76px;border-radius:999px;background:var(--status-success-500);display:flex;align-items:center;justify-content:center"><img src="assets/icons/check.svg" alt="" style="width:44px;height:44px;filter:invert(1)"></span></sc-if>
+          </div>
+          <div style="padding:28px 28px 8px;display:flex;flex-direction:column;gap:10px;text-align:center">
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:28px;line-height:1.25;color:{{ modal.color }}">{{ modal.title }}</span>
+            <span style="font-size:16px;font-weight:500;line-height:1.45;color:var(--neutral-800);text-wrap:pretty">{{ modal.text }}</span>
+          </div>
+          <div style="padding:16px 24px 24px">
+            <div onClick="{{ modalAction }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="{{ modal.action }}" type="ghost" outline="off" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" style="width:100%" hint-size="100%,56px"></x-import></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- LOADING -->
+    <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:50;background:rgba(255,255,255,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px">
+        {{ spinner }}
+        <span style="font-weight:600;font-size:15px;color:var(--neutral-800)">{{ loadingText }}</span>
+      </div>
+    </sc-if>
+
+    <!-- HOME INDICATOR -->
+    <div style="position:absolute;left:127px;bottom:10px;width:139px;height:5px;border-radius:100px;background:{{ homeBarColor }};z-index:60;pointer-events:none"></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;eventMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;presenca&quot;,&quot;kit&quot;],&quot;default&quot;:&quot;presenca&quot;,&quot;tsType&quot;:&quot;\&quot;presenca\&quot; | \&quot;kit\&quot;&quot;,&quot;section&quot;:&quot;Fluxo&quot;},&quot;networkError&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Fluxo&quot;},&quot;showTestData&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Protótipo&quot;}}">
+const PHOTO = 'assets/associada.png';
+const DB = {
+  maria: { id: 'maria', name: 'Maria Joana da Silva', matricula: '15548954-01', cpf: '123.456.789-00', pcd: false, photo: PHOTO,
+    tags: ['Titular', 'Gratuito - Idoso', 'Primeira vez utilizando a APPAI', 'Primeira vez utilizando o Benefício'], cat: 'idoso' },
+  familia: { id: 'familia', name: 'João Carlos da Silva', matricula: '22004417-01', cpf: '987.654.321-00', photo: PHOTO, tags: ['Titular'],
+    family: [
+      { id: 'joao', name: 'João Carlos da Silva Pereira', setor: 'Setor A', titular: true, diferenciado: true, matricula: '22004417-01', vinculo: 'Titular', ingresso: 'Diferenciado' },
+      { id: 'marina', name: 'Marina Carla Sainz', setor: 'Setor A', diferenciado: true, matricula: '22004417-02', vinculo: 'Cônjuge', ingresso: 'Diferenciado' },
+      { id: 'marco', name: 'Marco Camargo', setor: 'Setor B', pcd: true, acompanhantes: 1, matricula: '22004417-03', vinculo: 'Dependente', ingresso: 'PCD + 1 acompanhante' },
+      { id: 'joana', name: 'Joana Flores', setor: 'Setor B', matricula: '22004417-04', vinculo: 'Dependente', ingresso: 'Inteira' },
+    ] },
+};
+const EVENTS = [
+  { id: 'pericles', title: 'Simplesmente Péricles', date: '10/11/2023', time: '19h', place: 'Camarote Vila Flores', img: 'assets/evento-pericles.png', open: true, day: 'hoje' },
+  { id: 'roupanova', title: 'Roupa Nova 40 Anos', date: '10/11/2023', time: '22h', place: '“Local do Evento”', img: 'assets/evento-roupanova.png', open: false, release: '21:45', day: 'hoje' },
+];
+const LOREM = [
+  'Lorem ipsum dolor sit amet consectetur. In ipsum ipsum interdum ut venenatis pulvinar. Sed a fringilla velit pharetra diam leo porttitor luctus. Est tortor eu ut tempor risus felis pharetra etiam. Varius eget cras in sed et.',
+  'At commodo semper enim pretium at nibh. Auctor et urna morbi neque quam pellentesque sem pharetra. Lacus cursus velit potenti nulla massa lectus malesuada. Scelerisque sodales nulla faucibus vitae amet cursus non tristique.',
+  'Proin ultrices mattis sed urna eget malesuada arcu. Malesuada nec nulla velit egestas tellus amet. Eros aliquam viverra id rhoncus. Tortor id scelerisque sed cursus. Ipsum odio semper molestie suspendisse augue id aliquet.',
+  'Et eget non enim adipiscing at sodales cursus tincidunt. A lectus sit in molestie sit proin vivamus. Tincidunt volutpat quis urna tempus. Congue nullam sed id vel et metus velit a. Nulla pellentesque sed vel fermentum et etiam non et tincidunt.',
+  'Mauris vel feugiat elementum et mauris metus aliquam enim. Risus auctor praesent erat quisque dui cursus interdum non tellus. Massa consectetur sapien sapien tristique urna velit imperdiet egestas ultricies.',
+];
+const MOTIVOS = ['Associado sem documento', 'Dados divergentes', 'QR Code não reconhecido', 'Familiar não listado', 'Outro'];
+const icon = (n) => 'assets/icons/' + n + '.svg';
+const nowHM = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+
+class Component extends DCLogic {
+  state = { screen: 'login', user: '', pass: '', showPass: false, keep: false, loginErr: false, termsChecked: false, termsAccepted: false,
+    tab: 'hoje', eventId: 'pericles', query: '', notFound: false, person: null, via: 'pesquisa', already: false, confirmedAt: '',
+    family: {}, expanded: {}, modal: null, kitPick: false, loading: false, loadingText: 'Carregando...', confirmed: {}, occMotivo: '', occDesc: '', occFrom: 'scanner', totFrom: 'evento' };
+
+  wait(text, ms, fn) { this.setState({ loading: true, loadingText: text }); clearTimeout(this._t); this._t = setTimeout(() => { this.setState({ loading: false }); fn(); }, ms); }
+  componentWillUnmount() { clearTimeout(this._t); }
+  kit() { return (this.props.eventMode ?? 'presenca') === 'kit'; }
+  go(screen, extra) { this.setState({ screen, ...(extra || {}) }); }
+
+  doLogin = () => {
+    const { user, pass } = this.state;
+    if (!user.trim() || !pass.trim()) return this.setState({ loginErr: true });
+    this.wait('Entrando...', 800, () => this.go(this.state.termsAccepted ? 'eventos' : 'termos'));
+  };
+  logout = () => this.go('login', { pass: '', loginErr: false, modal: null });
+
+  lookup(q) {
+    const d = q.replace(/\D/g, '');
+    if (!d) return null;
+    for (const p of Object.values(DB)) if (d === p.cpf.replace(/\D/g, '') || d === p.matricula.replace(/\D/g, '')) return p;
+    return null;
+  }
+  search = () => {
+    if (!this.state.query.replace(/\D/g, '')) return;
+    this.wait('Buscando associado...', 700, () => {
+      const p = this.lookup(this.state.query);
+      if (!p) return this.setState({ notFound: true });
+      this.setState({ notFound: false, person: p, via: 'pesquisa' });
+      if (this.kit()) return this.setState({ kitPick: true });
+      if (p.family) return this.openFamily(p);
+      this.confirmIndividual(p, 'pesquisa');
+    });
+  };
+  openFamily(p) {
+    const fam = p.family || [{ id: p.id, name: p.name, setor: 'Setor A', titular: true, matricula: p.matricula, vinculo: 'Titular', ingresso: 'Gratuito - Idoso' }];
+    const family = {}; fam.forEach(m => { family[m.id] = !!this.state.confirmed[m.id]; });
+    this.go('familia', { family, expanded: {}, kitPick: false, familyList: fam });
+  }
+  confirmIndividual(p, via) {
+    if (this.props.networkError) return this.setState({ modal: { kind: 'error', title: 'Ops, ocorreu um erro!', text: 'Não conseguimos validar a presença da ' + p.name + '. Por favor, tente novamente.', action: 'Tentar Novamente', retry: () => this.confirmIndividual(p, via) } });
+    const prev = this.state.confirmed[p.id];
+    this.go('confirmado', { person: p, via, already: !!prev, confirmedAt: prev || '', confirmed: prev ? this.state.confirmed : { ...this.state.confirmed, [p.id]: nowHM() } });
+  }
+  scan = () => {
+    this.wait('Lendo QR Code...', 900, () => {
+      const p = DB.maria;
+      this.setState({ person: p, query: p.cpf });
+      if (this.kit()) return this.setState({ kitPick: true, via: 'qr' });
+      this.confirmIndividual(p, 'qr');
+    });
+  };
+  confirmFamily = () => {
+    const ids = Object.keys(this.state.family).filter(k => this.state.family[k] && !this.state.confirmed[k]);
+    if (!ids.length) return;
+    const kit = this.kit();
+    if (this.props.networkError) return this.setState({ modal: { kind: 'error', title: 'Ops, ocorreu um erro!', text: kit ? 'Não conseguimos registrar a entrega dos kits. Por favor, tente novamente.' : 'Não conseguimos validar a presença dos familiares. Por favor, tente novamente.', action: 'Tentar Novamente', retry: this.confirmFamily } });
+    this.wait('Confirmando...', 800, () => {
+      const c = { ...this.state.confirmed }; ids.forEach(i => { c[i] = nowHM(); });
+      const n = ids.length;
+      this.setState({ confirmed: c, modal: { kind: 'success', title: kit ? 'Kit Entregue' : 'Presença Confirmada',
+        text: kit ? (n === 1 ? 'O kit foi entregue com sucesso.' : 'Os kits de ' + n + ' familiares foram entregues com sucesso.') : (n === 1 ? 'A presença do familiar foi confirmada com sucesso.' : 'A presença de ' + n + ' familiares foi confirmada com sucesso.'),
+        action: 'Fechar', next: () => this.go('scanner', { query: '', notFound: false }) } });
+    });
+  };
+  deliverKit = () => {
+    const p = this.state.person;
+    if (this.props.networkError) return this.setState({ modal: { kind: 'error', title: 'Ops, ocorreu um erro!', text: 'Não conseguimos registrar a entrega do kit da ' + p.name + '. Por favor, tente novamente.', action: 'Tentar Novamente', retry: this.deliverKit } });
+    this.wait('Registrando entrega...', 800, () => this.setState({ confirmed: { ...this.state.confirmed, [p.id]: nowHM() },
+      modal: { kind: 'success', title: 'Kit Entregue', text: 'O kit da ' + p.name + ' foi entregue com sucesso.', action: 'Fechar', next: () => this.go('scanner', { query: '' }) } }));
+  };
+  submitOcc = () => {
+    if (!this.state.occMotivo) return;
+    this.wait('Enviando...', 700, () => this.setState({ modal: { kind: 'success', title: 'Ocorrência Reportada', text: 'A ocorrência foi registrada e será analisada pela equipe.', action: 'Fechar',
+      next: () => this.go(this.state.occFrom, { occMotivo: '', occDesc: '' }) } }));
+  };
+  modalAction = () => {
+    const m = this.state.modal; this.setState({ modal: null });
+    if (m && m.retry) setTimeout(() => this.wait('Tentando novamente...', 700, m.retry), 0);
+    else if (m && m.next) m.next();
+  };
+
+  totals() {
+    const c = this.state.confirmed, n = Object.keys(c).length;
+    const ins = 150, pres = 89 + n;
+    return { inscritos: ins, presentes: pres, pct: Math.round(pres / ins * 100) + '%',
+      cats: [
+        { label: 'Ingresso Diferenciado', inscritos: 50, presentes: 29 + (c.joao ? 1 : 0) + (c.marina ? 1 : 0) },
+        { label: 'Idoso', inscritos: 15, presentes: 9 + (c.maria ? 1 : 0) },
+        { label: 'Infantil', inscritos: 15, presentes: 7 },
+      ],
+      pcdTotal: 20,
+      pcd: [{ label: 'Deficiência Física', inscritos: 8, presentes: 7 + (c.marco ? 1 : 0) }, { label: 'Deficiência Visual', inscritos: 12, presentes: 5 }] };
+  }
+
+  renderVals() {
+    const s = this.state, kit = this.kit();
+    const is = {}; is[s.screen] = true;
+    const ev = EVENTS.find(e => e.id === s.eventId) || EVENTS[0];
+    const visible = EVENTS.filter(e => e.day === s.tab);
+    const fam = s.familyList || [];
+    const setores = [...new Set(fam.map(m => m.setor))];
+    const groups = setores.map(setor => ({ setor, members: fam.filter(m => m.setor === setor).map(m => ({
+      ...m, titular: !!m.titular, diferenciado: !!m.diferenciado, pcd: !!m.pcd, acompanhantes: m.acompanhantes || 0,
+      expanded: !!s.expanded[m.id], rot: s.expanded[m.id] ? '180deg' : '0deg',
+      switchType: s.family[m.id] ? 'on' : 'off',
+      onToggle: () => { if (s.confirmed[m.id]) return; this.setState(st => ({ family: { ...st.family, [m.id]: !st.family[m.id] } })); },
+      onExpand: () => this.setState(st => ({ expanded: { ...st.expanded, [m.id]: !st.expanded[m.id] } })),
+    })) }));
+    const pending = Object.keys(s.family).filter(k => s.family[k] && !s.confirmed[k]).length;
+    const doneFam = fam.filter(m => s.confirmed[m.id]).length;
+    const dark = s.screen === 'scanner' || s.screen === 'confirmado' || s.screen === 'login';
+    const p = s.person || DB.maria;
+    const modal = s.modal ? { ...s.modal, tint: s.modal.kind === 'error' ? 'var(--status-error-100)' : 'var(--status-success-100)', color: s.modal.kind === 'error' ? 'var(--status-error-500)' : 'var(--status-success-500)', isError: s.modal.kind === 'error', isSuccess: s.modal.kind !== 'error' } : {};
+    const fill = (v) => () => this.setState({ query: v, notFound: false });
+    return {
+      is, statusColor: dark ? 'var(--neutral-0)' : 'var(--neutral-900)', homeBarColor: s.screen === 'scanner' ? 'var(--neutral-0)' : 'var(--neutral-500)',
+      noop: (e) => e.preventDefault(), stop: (e) => e.stopPropagation(),
+      user: s.user, pass: s.pass, loginErr: s.loginErr,
+      userBorder: s.loginErr && !s.user.trim() ? 'var(--status-error-500)' : 'var(--neutral-400)',
+      passBorder: s.loginErr && !s.pass.trim() ? 'var(--status-error-500)' : 'var(--neutral-400)',
+      passType: s.showPass ? 'text' : 'password', showPass: s.showPass, hidePass: !s.showPass,
+      onUser: (e) => this.setState({ user: e.target.value }), onPass: (e) => this.setState({ pass: e.target.value }),
+      onLoginKey: (e) => { if (e.key === 'Enter') this.doLogin(); },
+      togglePass: () => this.setState({ showPass: !s.showPass }), toggleKeep: () => this.setState({ keep: !s.keep }), keepType: s.keep ? 'on' : 'off',
+      doLogin: this.doLogin, ssoLogin: () => this.wait('Conectando ao Acesso APPAI...', 900, () => this.go(this.state.termsAccepted ? 'eventos' : 'termos')), logout: this.logout,
+      termsParas: LOREM, termsType: s.termsChecked ? 'on' : 'off', termsBtnState: s.termsChecked ? 'default' : 'disabled',
+      toggleTerms: () => this.setState({ termsChecked: !s.termsChecked }),
+      acceptTerms: () => { if (this.state.termsChecked) this.go('eventos', { termsAccepted: true }); },
+      tabs: [['hoje', 'Hoje'], ['amanha', 'Amanhã']].map(([id, label]) => ({ label, bg: s.tab === id ? 'var(--brand-primary-500)' : 'transparent', color: s.tab === id ? 'var(--neutral-0)' : 'var(--neutral-900)', onClick: () => this.setState({ tab: id }) })),
+      visibleEvents: visible.map(e => ({ ...e, opacity: e.open ? 1 : 0.5, cursor: e.open ? 'pointer' : 'default',
+        statusColor: e.open ? 'var(--status-success-500)' : 'var(--status-warning-700)',
+        statusText: e.open ? (kit ? 'Liberado para entrega de kit' : 'Liberado para marcar presença') : 'Evento será liberado às ' + e.release,
+        onClick: () => { if (e.open) this.go('evento', { eventId: e.id }); } })),
+      noEvents: visible.length === 0,
+      event: { ...ev, statusText: kit ? 'Liberado para entrega de kit' : 'Liberado para marcar presença' },
+      copy: kit
+        ? { primaryAction: 'Entregar Kit', scanTitle: 'Leia o QR Code para Entregar o Kit', buscaTitle: 'Entregar Kit', familiaTitle: 'Retirada Familiar', familiaHeading: 'Retirada via Pesquisa', familiaHelp: 'Confira com o associado quais familiares estão retirando o kit. Marque apenas quem está presente.', familiaCta: 'Confirmar Entrega' }
+        : { primaryAction: 'Marcar Presença', scanTitle: 'Leia o QR Code para Marcar Presença', buscaTitle: 'Marcar Presença', familiaTitle: 'Marcar Presença - Família', familiaHeading: 'Presença via Pesquisa', familiaHelp: 'Confira com o associado se a lista de familiares abaixo está correta. Caso algum familiar não esteja presente, desmarque-o.', familiaCta: 'Confirmar Presença' },
+      goEventos: () => this.go('eventos'), goEvento: () => this.go('evento'), goScanner: () => this.go('scanner'),
+      goBusca: () => this.go('busca', { notFound: false }),
+      goTotais: () => this.go('totais', { totFrom: s.screen }), backFromTotais: () => this.go(s.totFrom || 'evento'),
+      goOcorrencia: () => this.go('ocorrencia', { occFrom: s.screen }), backFromOcc: () => this.go(s.occFrom || 'scanner'),
+      backToStart: () => this.go('scanner', { query: '', notFound: false }),
+      scan: this.scan, scanLine: React.createElement('span', { style: { position: 'absolute', left: 14, right: 14, height: 2, borderRadius: 2, background: 'var(--brand-primary-500)', boxShadow: '0 0 12px var(--brand-primary-400)', animation: 'scanline 2.4s ease-in-out infinite' } }),
+      query: s.query, onQuery: (e) => this.setState({ query: e.target.value, notFound: false }), onQueryKey: (e) => { if (e.key === 'Enter') this.search(); },
+      search: this.search, notFound: s.notFound,
+      showTestData: this.props.showTestData ?? true,
+      testData: [{ label: '123.456.789-00 · individual', onClick: fill('123.456.789-00') }, { label: '987.654.321-00 · família', onClick: fill('987.654.321-00') }, { label: '000.000.000-00 · não encontrado', onClick: fill('000.000.000-00') }],
+      groups, confirmFamily: this.confirmFamily, familyBtnState: pending ? 'default' : 'disabled',
+      selectedLabel: pending ? pending + (pending === 1 ? ' familiar selecionado' : ' familiares selecionados') : (doneFam ? doneFam + ' já confirmado(s). Selecione os demais.' : 'Selecione ao menos um familiar'),
+      kitPick: s.kitPick, closeKitPick: () => this.setState({ kitPick: false }),
+      pickIndividual: () => this.go('kit', { kitPick: false }),
+      pickFamiliar: () => this.openFamily(p),
+      kitItems: [{ item: 'Camiseta', qty: 1 }, { item: 'Boné', qty: 1 }, { item: 'Chip', qty: 1 }], deliverKit: this.deliverKit,
+      person: { ...p, pcdLabel: p.pcd ? 'Sim' : 'Não', tags: p.tags || [] },
+      viaLabel: s.via === 'qr' ? 'Presença via QR Code' : 'Presença via Pesquisa', alreadyConfirmed: s.already, confirmedAt: s.confirmedAt,
+      motivos: MOTIVOS, occMotivo: s.occMotivo, occDesc: s.occDesc, descCount: s.occDesc.length,
+      motivoColor: s.occMotivo ? 'var(--neutral-900)' : 'var(--neutral-500)',
+      onMotivo: (e) => this.setState({ occMotivo: e.target.value }), onDesc: (e) => this.setState({ occDesc: e.target.value }),
+      occBtnState: s.occMotivo ? 'default' : 'disabled', submitOcc: this.submitOcc,
+      totals: this.totals(),
+      hasModal: !!s.modal, modal, modalAction: this.modalAction,
+      loading: s.loading, loadingText: s.loadingText,
+      spinner: React.createElement('span', { style: { width: 44, height: 44, borderRadius: '50%', border: '4px solid var(--brand-primary-100)', borderTopColor: 'var(--brand-primary-500)', animation: 'spin .8s linear infinite', display: 'block' } }),
+    };
+  }
+}
+</script>
+</body>
+</html>

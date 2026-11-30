@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+/* Roboto Condensed — uploaded by user. Only Regular/Bold weights are available;
+   Medium(500)/SemiBold(600) usages (the most common weight in the kit) fall back
+   to the nearest available weight until those files are supplied. */
+@font-face{font-family:"Roboto Condensed";src:url("../assets/fonts/Roboto-Condensed.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto Condensed";src:url("../assets/fonts/Roboto-CondensedItalic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Roboto Condensed";src:url("../assets/fonts/Roboto-BoldCondensed.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto Condensed";src:url("../assets/fonts/Roboto-BoldCondensedItalic.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
+/* Roboto (uncondensed) — used sparingly in the kit, uploaded in full weight range */
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-Thin.ttf") format("truetype");font-weight:100;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-ThinItalic.ttf") format("truetype");font-weight:100;font-style:italic;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-LightItalic.ttf") format("truetype");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-MediumItalic.ttf") format("truetype");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-BoldItalic.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-Black.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-BlackItalic.ttf") format("truetype");font-weight:900;font-style:italic;font-display:swap}

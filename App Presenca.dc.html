@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>App Presença — Appai</title>
+  <link rel="stylesheet" href="_ds/appai-design-system-1848e707-41e0-4c89-af15-ec8f02954d15/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/appai-design-system-1848e707-41e0-4c89-af15-ec8f02954d15/tokens/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/appai-design-system-1848e707-41e0-4c89-af15-ec8f02954d15/tokens/fig-typography.css">
+  <link rel="stylesheet" href="_ds/appai-design-system-1848e707-41e0-4c89-af15-ec8f02954d15/components/fig-assets.css">
+  <link rel="stylesheet" href="_ds/appai-design-system-1848e707-41e0-4c89-af15-ec8f02954d15/styles.css">
+  <script src="_ds/appai-design-system-1848e707-41e0-4c89-af15-ec8f02954d15/_ds_bundle.js"></script>
+  <style>
+    html,body{margin:0;background:var(--neutral-200);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--brand-primary-500)} a:hover{color:var(--brand-primary-600)}
+    *{box-sizing:border-box}
+    input,textarea,select{font-family:Inter,sans-serif}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes scanline{0%{top:8%}50%{top:88%}100%{top:8%}}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px">
+  <div data-screen-label="App Presença" style="position:relative;width:393px;height:852px;border-radius:32px;overflow:hidden;background:var(--neutral-0);box-shadow:0 0 0 1px var(--neutral-400),0 1px 4px rgba(0,0,0,0.05);flex-shrink:0">
+
+    <!-- STATUS BAR -->
+    <div style="position:absolute;left:0;top:0;width:100%;height:59px;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 33px 0 45px;pointer-events:none;color:{{ statusColor }}">
+      <span style="font-family:Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:-0.4px">9:41</span>
+      <div style="display:flex;align-items:center;gap:6px">
+        <div style="display:flex;align-items:flex-end;gap:2px;height:12px">
+          <span style="width:3px;height:4px;border-radius:1px;background:currentColor"></span>
+          <span style="width:3px;height:6px;border-radius:1px;background:currentColor"></span>
+          <span style="width:3px;height:9px;border-radius:1px;background:currentColor"></span>
+          <span style="width:3px;height:12px;border-radius:1px;background:currentColor"></span>
+        </div>
+        <div style="width:25px;height:12px;border-radius:3px;border:1px solid currentColor;padding:1px;opacity:0.9"><div style="width:80%;height:100%;border-radius:1.5px;background:currentColor"></div></div>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <sc-if value="{{ is.login }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Login" style="position:absolute;inset:0;display:flex;flex-direction:column;background:var(--neutral-0)">
+        <div role="img" aria-label="Appai" style="height:265px;flex-shrink:0;border-radius:0 0 16px 16px;background:url(assets/login-hero.png) center/cover no-repeat,var(--brand-primary-500)"></div>
+        <div style="flex:1;display:flex;flex-direction:column;padding:48px 24px 35px">
+          <h1 style="margin:0 0 32px;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:28px;line-height:1.25;color:var(--brand-primary-500)">Faça seu Login!</h1>
+          <div style="display:flex;flex-direction:column;gap:24px">
+            <label style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-weight:600;font-size:14px;color:var(--neutral-900)">Matrícula, CPF ou CNPJ</span>
+              <input value="{{ user }}" onChange="{{ onUser }}" placeholder="Digite aqui..." style="height:48px;border-radius:8px;border:1px solid {{ userBorder }};padding:0 16px;font-size:14px;font-weight:500;color:var(--neutral-900);outline:none;background:var(--neutral-0)">
+            </label>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <label style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-weight:600;font-size:14px;color:var(--neutral-900)">Senha</span>
+                <div style="height:48px;border-radius:8px;border:1px solid {{ passBorder }};display:flex;align-items:center;gap:8px;padding:0 12px 0 16px">
+                  <input type="{{ passType }}" value="{{ pass }}" onChange="{{ onPass }}" onKeyDown="{{ onLoginKey }}" placeholder="Digite sua senha" style="flex:1;min-width:0;border:none;outline:none;font-size:14px;font-weight:500;color:var(--neutral-900);background:transparent">
+                  <button type="button" onClick="{{ togglePass }}" aria-label="Mostrar senha" style="width:32px;height:32px;border:none;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--neutral-800)">
+                    <sc-if value="{{ showPass }}" hint-placeholder-val="{{ false }}"><img src="assets/icons/visibility.svg" alt="" style="width:22px;height:22px;flex-shrink:0;display:block"></sc-if><sc-if value="{{ hidePass }}" hint-placeholder-val="{{ true }}"><img src="assets/icons/visibility_off.svg" alt="" style="width:22px;height:22px;flex-shrink:0;display:block"></sc-if>
+                  </button>
+                </div>
+              </label>
+              <sc-if value="{{ loginErr }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size:12px;font-weight:500;color:var(--status-error-500);margin-top:-8px">Preencha a matrícula, CPF ou CNPJ e a senha para entrar.</span>
+              </sc-if>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <div onClick="{{ toggleKeep }}" style="display:flex;align-items:center;gap:6px;cursor:pointer">
+                  <x-import component-from-global-scope="AppaiDesignSystem_1848e7.CheckboxBase" checked="{{ keepType }}" indeterminate="off" hint-size="20px,20px"></x-import>
+                  <span style="font-weight:600;font-size:12px;color:var(--neutral-900);white-space:nowrap">Mantenha-me conectado</span>
+                </div>
+                <a href="#" onClick="{{ noop }}" style="font-weight:600;font-size:12px;color:var(--neutral-800);white-space:nowrap">Esqueceu sua senha?</a>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1"></div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div onClick="{{ doLogin }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Entrar" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+            <div onClick="{{ ssoLogin }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Acesso APPAI" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- TERMOS -->
+    <sc-if value="{{ is.termos }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Termos de Uso" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="flex:1;overflow-y:auto;padding:16px 24px 24px">
+          <div style="display:flex;justify-content:center;padding:8px 0 24px"><img src="assets/appai-logo-simplificada.svg" alt="Appai" style="height:48px"></div>
+          <h1 style="margin:0 0 16px;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:24px;line-height:1.25;color:var(--brand-primary-500)">Termos de Uso</h1>
+          <sc-for list="{{ termsParas }}" as="p" hint-placeholder-count="4">
+            <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:var(--neutral-800);text-wrap:pretty">{{ p }}</p>
+          </sc-for>
+          <div onClick="{{ toggleTerms }}" style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:16px">
+            <x-import component-from-global-scope="AppaiDesignSystem_1848e7.CheckboxBase" checked="{{ termsType }}" indeterminate="off" hint-size="20px,20px"></x-import>
+            <span style="font-weight:600;font-size:14px;color:var(--neutral-900)">Li e aceito os Termos de Uso</span>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--neutral-400);padding:16px 24px 35px">
+          <div onClick="{{ acceptTerms }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Avançar" state="{{ termsBtnState }}" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- EVENTOS -->
+    <sc-if value="{{ is.eventos }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Seus Eventos" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:82px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;justify-content:space-between;padding:16px 24px">
+          <img src="assets/appai-logo-simplificada.svg" alt="Appai" style="height:32px;width:70px;object-fit:contain;object-position:left">
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Seus Eventos</span>
+          <button type="button" onClick="{{ logout }}" aria-label="Sair" style="width:70px;height:40px;border:none;background:transparent;cursor:pointer;display:flex;justify-content:flex-end;align-items:center;color:var(--neutral-800);padding:0">
+            <img src="assets/icons/logout.svg" alt="" style="width:24px;height:24px;flex-shrink:0;display:block">
+          </button>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:18px 24px 35px;display:flex;flex-direction:column;gap:16px">
+          <div style="height:46px;border-radius:999px;background:var(--brand-primary-100);display:flex;gap:8px;padding:8px;flex-shrink:0">
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+              <button type="button" onClick="{{ t.onClick }}" style="flex:1;border:none;border-radius:999px;cursor:pointer;font-family:Inter,sans-serif;font-weight:600;font-size:14px;background:{{ t.bg }};color:{{ t.color }}">{{ t.label }}</button>
+            </sc-for>
+          </div>
+          <sc-for list="{{ visibleEvents }}" as="ev" hint-placeholder-count="2">
+            <div onClick="{{ ev.onClick }}" style="border-radius:8px;border:1px solid var(--neutral-400);overflow:hidden;flex-shrink:0;cursor:{{ ev.cursor }};background:var(--neutral-0)">
+              <div style="padding:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+                <sc-if value="{{ ev.isFeira }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--brand-primary-100);color:var(--brand-primary-700);font-size:12px;font-weight:600;white-space:nowrap"><img src="assets/icons/volunteer_activism.svg" alt="" style="width:14px;height:14px">Feira Solidária · Retirada de produtos</span></sc-if>
+                <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:18px;color:var(--neutral-900);opacity:{{ ev.opacity }}">{{ ev.title }}</span>
+              </div>
+              <div style="height:194px;background:url({{ ev.img }}) center/cover no-repeat;opacity:{{ ev.opacity }}"></div>
+              <div style="padding:20px 16px;display:flex;flex-direction:column;gap:14px">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:500;color:var(--neutral-800);opacity:{{ ev.opacity }}"><span>{{ ev.date }}</span><span>•</span><span>{{ ev.time }}</span><span>•</span><span>{{ ev.place }}</span></div>
+                <sc-if value="{{ ev.hasActivity }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:var(--neutral-800);margin-top:-6px">Vinculada à atividade <b style="color:var(--neutral-900)">{{ ev.activity }}</b></span></sc-if>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <span style="width:8px;height:8px;border-radius:50%;background:{{ ev.statusColor }};flex-shrink:0"></span>
+                  <span style="font-weight:600;font-size:14px;color:{{ ev.statusColor }};white-space:nowrap">{{ ev.statusText }}</span>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ noEvents }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:64px 16px;text-align:center;display:flex;flex-direction:column;gap:8px">
+              <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Nenhum evento para amanhã</span>
+              <span style="font-size:14px;color:var(--neutral-800)">Os eventos aparecem aqui quando forem liberados para você.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- EVENTO ABERTO -->
+    <sc-if value="{{ is.evento }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Evento Aberto" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px">
+          <button type="button" onClick="{{ goEventos }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button>
+          <span style="flex:1;text-align:center;margin-right:48px;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900)">{{ event.title }}</span>
+        </div>
+        <div style="height:221px;flex-shrink:0;background:url({{ event.img }}) center/cover no-repeat"></div>
+        <div style="padding:32px 24px 0;display:flex;flex-direction:column;align-items:center;gap:16px">
+          <sc-if value="{{ event.isFeira }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--brand-primary-100);color:var(--brand-primary-700);font-size:12px;font-weight:600;white-space:nowrap"><img src="assets/icons/volunteer_activism.svg" alt="" style="width:14px;height:14px">Feira Solidária · Retirada de produtos</span></sc-if>
+          <div style="display:flex;gap:6px 10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:16px;font-weight:500;color:var(--neutral-800);white-space:nowrap"><span>{{ event.date }}</span><span>•</span><span>{{ event.time }}</span><span>•</span><span>{{ event.place }}</span></div>
+          <sc-if value="{{ event.hasActivity }}" hint-placeholder-val="{{ false }}"><div style="border-radius:8px;background:var(--neutral-200);padding:10px 14px;font-size:14px;color:var(--neutral-900);text-align:center">Atividade vinculada: <b>{{ event.activity }}</b>{{ event.inscriptionNote }}</div></sc-if>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="width:10px;height:10px;border-radius:50%;background:{{ event.statusColor }}"></span>
+            <span style="font-weight:600;font-size:16px;color:{{ event.statusColor }};white-space:nowrap">{{ event.statusText }}</span>
+          </div>
+        </div>
+        <div style="flex:1"></div>
+        <div style="padding:0 24px 35px;display:flex;flex-direction:column;gap:16px">
+          <div onClick="{{ goPrimary }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="{{ copy.primaryAction }}" state="{{ event.primaryState }}" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+          <div onClick="{{ goTotais }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Totalizadores" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+          <sc-if value="{{ event.isFeira }}" hint-placeholder-val="{{ false }}"><div onClick="{{ goOcorrencia }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Reportar Ocorrência" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div></sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- SCANNER QR -->
+    <sc-if value="{{ is.scanner }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Ler QR Code" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px;background:url(assets/camera-qr.png) 52.6% 0%/352% 108% no-repeat,var(--neutral-900)">
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.55)"></div>
+        <div style="position:relative;height:82px;display:flex;align-items:center;justify-content:space-between;padding:16px 24px">
+          <button type="button" onClick="{{ goEvento }}" aria-label="Voltar" style="width:40px;height:40px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-0)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block;filter:invert(1)"></button>
+          <div style="display:flex;align-items:center;gap:24px">
+            <button type="button" onClick="{{ goTotais }}" style="border:none;background:transparent;cursor:pointer;font-family:Inter,sans-serif;font-weight:600;font-size:16px;color:var(--neutral-0);padding:8px 0">Totalizadores</button>
+            <button type="button" onClick="{{ logout }}" aria-label="Sair" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:var(--neutral-0)"><img src="assets/icons/logout.svg" alt="" style="width:24px;height:24px;flex-shrink:0;display:block;filter:invert(1)"></button>
+          </div>
+        </div>
+        <h1 style="position:relative;margin:56px 40px 0;text-align:center;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:32px;line-height:1.25;color:var(--neutral-0);text-wrap:balance">{{ copy.scanTitle }}</h1>
+        <sc-if value="{{ copy.hasScanHint }}" hint-placeholder-val="{{ false }}">
+          <div style="position:relative;margin:12px 32px 0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+            <span style="font-size:15px;line-height:1.4;color:var(--neutral-0);text-wrap:pretty">{{ copy.scanHint }}</span>
+            <span style="padding:4px 12px;border-radius:999px;background:var(--brand-primary-500);color:var(--neutral-0);font-size:12px;font-weight:600;white-space:nowrap">{{ event.title }}</span>
+          </div>
+        </sc-if>
+        <div style="position:relative;flex:1;display:flex;align-items:center;justify-content:center">
+          <button type="button" onClick="{{ scan }}" aria-label="Simular leitura do QR Code" style="position:relative;width:250px;height:250px;border:none;background:transparent;cursor:pointer;padding:0">
+            <span style="position:absolute;left:0;top:0;width:66px;height:66px;border-left:4px solid var(--neutral-0);border-top:4px solid var(--neutral-0);border-radius:16px 0 0 0"></span>
+            <span style="position:absolute;right:0;top:0;width:66px;height:66px;border-right:4px solid var(--neutral-0);border-top:4px solid var(--neutral-0);border-radius:0 16px 0 0"></span>
+            <span style="position:absolute;left:0;bottom:0;width:66px;height:66px;border-left:4px solid var(--neutral-0);border-bottom:4px solid var(--neutral-0);border-radius:0 0 0 16px"></span>
+            <span style="position:absolute;right:0;bottom:0;width:66px;height:66px;border-right:4px solid var(--neutral-0);border-bottom:4px solid var(--neutral-0);border-radius:0 0 16px 0"></span>
+            {{ scanLine }}
+            <img src="assets/icons/qr.svg" alt="" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;filter:invert(1);opacity:0.85">
+          </button>
+        </div>
+        <p style="position:relative;margin:0 0 20px;text-align:center;font-size:14px;color:var(--neutral-0)">Toque na área para simular a leitura</p>
+        <div style="position:relative;padding:0 24px 35px">
+          <button type="button" onClick="{{ goBusca }}" style="width:100%;height:48px;border-radius:999px;border:1px solid var(--brand-primary-500);background:rgba(51,51,51,0.6);color:var(--neutral-0);font-family:Inter,sans-serif;font-weight:600;font-size:16px;cursor:pointer">Pesquisar por CPF ou Matrícula</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- BUSCA -->
+    <sc-if value="{{ is.busca }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Busca" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px">
+          <button type="button" onClick="{{ goScanner }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button>
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ copy.buscaTitle }}</span>
+        </div>
+        <div style="padding:32px 24px;display:flex;flex-direction:column;gap:12px">
+          <label style="display:flex;flex-direction:column;gap:12px">
+            <span style="font-weight:600;font-size:14px;color:var(--neutral-800)">Busque pela Matrícula ou CPF</span>
+            <div style="height:48px;border-radius:8px;border:1px solid var(--neutral-400);display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;background:var(--neutral-0)">
+              <img src="assets/icons/search.svg" alt="" style="width:24px;height:24px;flex-shrink:0;display:block">
+              <input value="{{ query }}" onChange="{{ onQuery }}" onKeyDown="{{ onQueryKey }}" inputmode="numeric" placeholder="Digite a matrícula ou CPF" style="flex:1;min-width:0;border:none;outline:none;font-size:16px;color:var(--neutral-900);background:transparent">
+              <button type="button" onClick="{{ search }}" style="height:34px;padding:0 14px;border:none;border-radius:999px;background:var(--brand-primary-500);color:var(--neutral-0);font-family:Inter,sans-serif;font-weight:600;font-size:14px;cursor:pointer">Buscar</button>
+            </div>
+          </label>
+          <sc-if value="{{ showTestData }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <span style="font-size:12px;color:var(--neutral-800)">{{ testDataLabel }}</span>
+              <sc-for list="{{ testData }}" as="d" hint-placeholder-count="3">
+                <button type="button" onClick="{{ d.onClick }}" style="border:1px solid var(--neutral-400);background:var(--neutral-50);border-radius:999px;padding:4px 10px;font-family:Inter,sans-serif;font-size:12px;color:var(--neutral-900);cursor:pointer">{{ d.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <sc-if value="{{ notFound }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:40px 32px;text-align:center;display:flex;flex-direction:column;gap:16px">
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:32px;line-height:1.25;color:var(--status-error-500)">Associado não<br>Encontrado</span>
+            <span style="font-size:16px;font-weight:500;line-height:1.4;color:var(--neutral-800);text-wrap:pretty">Por favor, verifique a digitação do CPF ou Matrícula e tente novamente.</span>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- FAMÍLIA -->
+    <sc-if value="{{ is.familia }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Marcar Presença - Família" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px">
+          <button type="button" onClick="{{ goBusca }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button>
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ copy.familiaTitle }}</span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding-bottom:24px">
+          <div style="padding:24px 24px 8px;display:flex;flex-direction:column;gap:20px">
+            <span style="text-align:center;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:22px;color:var(--neutral-900)">{{ copy.familiaHeading }}</span>
+            <span style="font-size:15px;line-height:1.45;color:var(--neutral-800);text-wrap:pretty">{{ copy.familiaHelp }}</span>
+          </div>
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+            <div>
+              <div style="padding:20px 24px 12px;font-weight:600;font-size:15px;color:var(--neutral-900)">{{ g.setor }}</div>
+              <sc-for list="{{ g.members }}" as="m" hint-placeholder-count="2">
+                <div style="border-top:1px solid var(--neutral-400);border-bottom:1px solid var(--neutral-400);margin-top:-1px">
+                  <div style="height:63px;display:flex;align-items:center;gap:10px;padding:0 24px">
+                    <button type="button" onClick="{{ m.onExpand }}" aria-label="Detalhes" style="width:28px;height:28px;border:none;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--neutral-900)"><img src="assets/icons/expand_more.svg" alt="" style="width:26px;height:26px;flex-shrink:0;display:block;transform:rotate({{ m.rot }})"></button>
+                    <sc-if value="{{ m.titular }}" hint-placeholder-val="{{ false }}">
+                      <span style="width:24px;height:24px;border-radius:999px;background:var(--neutral-200);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--neutral-900);flex-shrink:0">T</span>
+                    </sc-if>
+                    <span onClick="{{ m.onExpand }}" style="font-weight:600;font-size:15px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;cursor:pointer">{{ m.name }}</span>
+                    <sc-if value="{{ m.diferenciado }}" hint-placeholder-val="{{ false }}">
+                      <img title="Ingresso diferenciado" src="assets/icons/ticket.svg" alt="" style="width:20px;height:20px;flex-shrink:0;display:block">
+                    </sc-if>
+                    <sc-if value="{{ m.pcd }}" hint-placeholder-val="{{ false }}">
+                      <img title="PCD" src="assets/icons/accessible.svg" alt="" style="width:20px;height:20px;flex-shrink:0;display:block">
+                      <span style="min-width:22px;height:22px;border-radius:999px;background:var(--neutral-200);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--neutral-900);flex-shrink:0">{{ m.acompanhantes }}</span>
+                    </sc-if>
+                    <div style="flex:1"></div>
+                    <div onClick="{{ m.onToggle }}" style="cursor:pointer;display:flex;flex-shrink:0">
+                      <x-import component-from-global-scope="AppaiDesignSystem_1848e7.SwitchBase" active="{{ m.switchType }}" hint-size="44px,24px"></x-import>
+                    </div>
+                  </div>
+                  <sc-if value="{{ m.expanded }}" hint-placeholder-val="{{ false }}">
+                    <div style="padding:0 24px 16px 62px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px">
+                      <span style="color:var(--neutral-800)">Matrícula</span><span style="font-weight:600;color:var(--neutral-900)">{{ m.matricula }}</span>
+                      <span style="color:var(--neutral-800)">Vínculo</span><span style="font-weight:600;color:var(--neutral-900)">{{ m.vinculo }}</span>
+                      <span style="color:var(--neutral-800)">Ingresso</span><span style="font-weight:600;color:var(--neutral-900)">{{ m.ingresso }}</span>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+          <div style="padding:24px 24px 0">
+            <div onClick="{{ goOcorrencia }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Reportar Ocorrência" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--neutral-400);padding:16px 24px 35px;display:flex;flex-direction:column;gap:8px">
+          <span style="text-align:center;font-size:13px;color:var(--neutral-800)">{{ selectedLabel }}</span>
+          <div onClick="{{ confirmFamily }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="{{ copy.familiaCta }}" state="{{ familyBtnState }}" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- KIT INDIVIDUAL -->
+    <sc-if value="{{ is.kit }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Retirada Individual" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px">
+          <button type="button" onClick="{{ goBusca }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button>
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Retirada Individual - Resultado</span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-weight:600;font-size:14px;color:var(--neutral-800)">Resultado da Pesquisa</span>
+            <span style="font-size:14px;font-style:italic;color:var(--neutral-800)">Pesquisado: {{ query }}</span>
+          </div>
+          <div style="height:38px;border-radius:8px;background:var(--neutral-200);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:var(--neutral-900)">Individual</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+            <div style="width:164px;height:164px;border-radius:16px;background:url({{ person.photo }}) center/cover no-repeat,var(--neutral-200)"></div>
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:22px;color:var(--brand-primary-500)">{{ person.name }}</span>
+            <span style="font-size:14px;color:var(--neutral-800)">Matrícula: <b style="color:var(--neutral-900)">{{ person.matricula }}</b></span>
+          </div>
+          <div style="border:1px solid var(--neutral-400);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px">
+            <span style="font-weight:600;font-size:16px;color:var(--neutral-900)">Itens para Retirar</span>
+            <sc-for list="{{ kitItems }}" as="k" hint-placeholder-count="3">
+              <div style="display:flex;justify-content:space-between;font-size:16px;color:var(--neutral-900)"><span>{{ k.item }}</span><span style="font-weight:600;color:var(--brand-primary-500)">{{ k.qty }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="padding:16px 24px 35px">
+          <div onClick="{{ deliverKit }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Entregar Kit" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- PRESENÇA CONFIRMADA -->
+    <sc-if value="{{ is.confirmado }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Presença Confirmada" style="position:absolute;inset:0;display:flex;flex-direction:column">
+        <div style="height:147px;flex-shrink:0;background:var(--status-success-500);display:flex;align-items:flex-end;justify-content:center;padding-bottom:30px">
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:28px;color:var(--neutral-0)">Presença Confirmada</span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:28px 24px 24px;display:flex;flex-direction:column;gap:8px">
+          <span style="text-align:center;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:22px;color:var(--neutral-900)">{{ viaLabel }}</span>
+          <sc-if value="{{ alreadyConfirmed }}" hint-placeholder-val="{{ false }}">
+            <div style="border-radius:8px;background:var(--status-warning-100);color:var(--status-warning-700);font-size:13px;font-weight:600;padding:10px 12px;text-align:center">Presença já registrada anteriormente às {{ confirmedAt }}</div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 0 8px">
+            <div style="width:164px;height:164px;border-radius:16px;background:url({{ person.photo }}) center/cover no-repeat,var(--neutral-200)"></div>
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:22px;color:var(--brand-primary-500)">{{ person.name }}</span>
+            <div style="display:flex;gap:16px;font-size:14px;color:var(--neutral-800)">
+              <span>Matrícula: <b style="color:var(--neutral-900)">{{ person.matricula }}</b></span>
+              <span>PCD?: <b style="color:var(--neutral-900)">{{ person.pcdLabel }}</b></span>
+            </div>
+          </div>
+          <sc-for list="{{ person.tags }}" as="tag" hint-placeholder-count="4">
+            <div style="min-height:38px;border-radius:8px;background:var(--neutral-200);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:15px;color:var(--neutral-900);text-align:center;padding:8px">{{ tag }}</div>
+          </sc-for>
+          <div onClick="{{ goOcorrencia }}" style="cursor:pointer;display:flex;margin-top:8px"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Reportar Ocorrência" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+        <div style="border-top:1px solid var(--neutral-400);padding:16px 24px 35px">
+          <div onClick="{{ backToStart }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Voltar ao Início" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- OCORRÊNCIA -->
+    <sc-if value="{{ is.ocorrencia }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Reportar Ocorrência" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px">
+          <button type="button" onClick="{{ backFromOcc }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button>
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Reportar uma Ocorrência</span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:24px">
+          <sc-if value="{{ occCtx.has }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-weight:600;font-size:14px;color:var(--neutral-800)">Dados associados automaticamente</span>
+              <div style="border-radius:8px;background:var(--neutral-50);border:1px solid var(--neutral-200);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:13px"><sc-for list="{{ occCtx.rows }}" as="r" hint-placeholder-count="4"><span style="color:var(--neutral-800)">{{ r.k }}</span><span style="font-weight:600;color:var(--neutral-900)">{{ r.v }}</span></sc-for></div>
+            </div>
+          </sc-if>
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-weight:600;font-size:14px;color:var(--neutral-800)">Motivo da Ocorrência</span>
+            <div style="position:relative;height:48px">
+              <select value="{{ occMotivo }}" onChange="{{ onMotivo }}" style="appearance:none;-webkit-appearance:none;width:100%;height:48px;border-radius:8px;border:1px solid var(--neutral-400);padding:0 56px 0 16px;font-size:15px;color:{{ motivoColor }};background:var(--neutral-0);outline:none;cursor:pointer">
+                <option value="">Selecione</option>
+                <sc-for list="{{ motivos }}" as="mo" hint-placeholder-count="4"><option value="{{ mo }}">{{ mo }}</option></sc-for>
+              </select>
+              <span style="position:absolute;right:0;top:12px;bottom:12px;width:48px;border-left:1px solid var(--neutral-400);display:flex;align-items:center;justify-content:center;pointer-events:none"><img src="assets/icons/expand_more.svg" alt="" style="width:24px;height:24px;flex-shrink:0;display:block"></span>
+            </div>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-weight:600;font-size:14px;color:var(--neutral-800)">Descrição da Ocorrência</span>
+            <textarea value="{{ occDesc }}" onChange="{{ onDesc }}" maxlength="300" placeholder="Digite aqui..." style="height:144px;resize:none;border-radius:8px;border:1px solid var(--neutral-400);padding:14px 16px;font-size:15px;line-height:1.4;color:var(--neutral-900);outline:none"></textarea>
+            <span style="align-self:flex-end;font-size:12px;color:var(--neutral-800)">{{ descCount }}/300</span>
+          </label>
+        </div>
+        <div style="padding:16px 24px 35px">
+          <div onClick="{{ submitOcc }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Reportar Ocorrência" state="{{ occBtnState }}" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- TOTALIZADORES -->
+    <sc-if value="{{ is.totais }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Totalizadores" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px">
+          <button type="button" onClick="{{ backFromTotais }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button>
+          <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ totaisTitle }}</span>
+        </div>
+        <sc-if value="{{ totalsIsFeira }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;overflow-y:auto;padding:24px 24px 35px;display:flex;flex-direction:column;gap:24px">
+          <span style="font-size:13px;color:var(--neutral-800)">{{ event.title }} · {{ event.date }}</span>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900)">Reservas</span>
+            <sc-for list="{{ tf.reservas }}" as="r" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;font-size:16px;font-weight:500;color:var(--neutral-800)"><span>{{ r.k }}</span><span style="font-weight:600;color:var(--brand-primary-500)">{{ r.v }}</span></div></sc-for>
+            <div style="height:8px;border-radius:999px;background:var(--neutral-200);overflow:hidden"><div style="height:100%;width:{{ tf.pct }};background:var(--brand-primary-500);border-radius:999px;transition:width .4s"></div></div>
+            <span style="font-size:13px;font-weight:600;color:var(--neutral-900)">{{ tf.pct }} das retiradas concluídas</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900)">Produtos</span>
+            <sc-for list="{{ tf.produtos }}" as="r" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;font-size:16px;font-weight:500;color:var(--neutral-800)"><span>{{ r.k }}</span><span style="font-weight:600;color:var(--brand-primary-500)">{{ r.v }}</span></div></sc-for>
+            <sc-for list="{{ tf.cats }}" as="c" hint-placeholder-count="1">
+              <div style="border-radius:8px;box-shadow:0px 1px 4px rgba(0,0,0,0.05);border:1px solid var(--neutral-200);padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+                <span style="font-weight:600;font-size:15px;color:var(--neutral-900)">{{ c.label }}</span>
+                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px;color:var(--neutral-800)">
+                  <span>Reservadas<br><b style="font-size:16px;color:var(--brand-primary-500)">{{ c.reservadas }}</b></span>
+                  <span>Entregues<br><b style="font-size:16px;color:var(--brand-primary-500)">{{ c.entregues }}</b></span>
+                  <span>Pendentes<br><b style="font-size:16px;color:var(--brand-primary-500)">{{ c.pendentes }}</b></span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900)">Doações</span>
+            <sc-for list="{{ tf.doacoes }}" as="d" hint-placeholder-count="3">
+              <div style="border-radius:8px;box-shadow:0px 1px 4px rgba(0,0,0,0.05);border:1px solid var(--neutral-200);padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+                <span style="font-weight:600;font-size:15px;color:var(--neutral-900)">{{ d.label }}</span>
+                <div style="display:grid;grid-template-columns:1fr 1fr;font-size:14px;color:var(--neutral-800)"><span>Previsto: <b style="color:var(--brand-primary-500)">{{ d.prev }}</b></span><span>Recebido: <b style="color:var(--brand-primary-500)">{{ d.rec }}</b></span></div>
+                <div style="height:6px;border-radius:999px;background:var(--neutral-200);overflow:hidden"><div style="height:100%;width:{{ d.pct }};background:var(--brand-primary-500);border-radius:999px"></div></div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--neutral-200);padding-top:16px">
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900)">Ocorrências registradas</span>
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:24px;color:var(--brand-primary-500)">{{ tf.ocorrencias }}</span>
+          </div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ totalsIsDefault }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1;overflow-y:auto;padding:28px 24px 35px;display:flex;flex-direction:column;gap:28px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Total de Participantes</span>
+            <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:500;color:var(--neutral-800)"><span>Inscritos:</span><span style="font-weight:600;color:var(--brand-primary-500)">{{ totals.inscritos }}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:500;color:var(--neutral-800)"><span>Presentes:</span><span style="font-weight:600;color:var(--brand-primary-500)">{{ totals.presentes }}</span></div>
+            <div style="height:8px;border-radius:999px;background:var(--neutral-200);overflow:hidden"><div style="height:100%;width:{{ totals.pct }};background:var(--brand-primary-500);border-radius:999px;transition:width .4s"></div></div>
+          </div>
+          <div style="border-radius:8px;box-shadow:0px 1px 4px rgba(0,0,0,0.05);border:1px solid var(--neutral-200);padding:8px 16px;display:flex;flex-direction:column">
+            <sc-for list="{{ totals.cats }}" as="c" hint-placeholder-count="3">
+              <div style="padding:14px 0;border-bottom:1px solid var(--neutral-200);display:flex;flex-direction:column;gap:10px">
+                <span style="font-weight:600;font-size:15px;color:var(--neutral-900)">{{ c.label }}</span>
+                <div style="display:grid;grid-template-columns:1fr 1fr;font-size:15px;color:var(--neutral-800)">
+                  <span>Inscritos: <b style="color:var(--brand-primary-500)">{{ c.inscritos }}</b></span>
+                  <span>Presentes: <b style="color:var(--brand-primary-500)">{{ c.presentes }}</b></span>
+                </div>
+              </div>
+            </sc-for>
+            <div style="padding:14px 0 6px;display:flex;justify-content:space-between;font-weight:600;font-size:15px;color:var(--neutral-900)"><span>PCD</span><span style="color:var(--brand-primary-500)">{{ totals.pcdTotal }}</span></div>
+            <sc-for list="{{ totals.pcd }}" as="c" hint-placeholder-count="2">
+              <div style="padding:12px 0;border-top:1px solid var(--neutral-200);display:flex;flex-direction:column;gap:8px;font-size:15px">
+                <span style="font-weight:600;color:var(--neutral-800)">{{ c.label }}</span>
+                <div style="display:flex;justify-content:space-between;color:var(--neutral-900)"><span>Inscritos:</span><b style="color:var(--brand-primary-500)">{{ c.inscritos }}</b></div>
+                <div style="display:flex;justify-content:space-between;color:var(--neutral-800)"><span>Presentes:</span><b style="color:var(--brand-primary-500)">{{ c.presentes }}</b></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- FEIRA: RESERVAS -->
+    <sc-if value="{{ is.feiraReservas }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Feira - Reservas do associado" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px"><button type="button" onClick="{{ goBusca }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button><span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Reservas do associado</span></div>
+        <div style="flex:1;overflow-y:auto;padding:16px 24px 35px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:8px;background:var(--neutral-50);border:1px solid var(--neutral-200)">
+            <sc-if value="{{ fp.hasPhoto }}" hint-placeholder-val="{{ true }}"><div style="width:56px;height:56px;border-radius:8px;flex-shrink:0;background:url({{ fp.photo }}) center/cover no-repeat,var(--neutral-200)"></div></sc-if>
+            <sc-if value="{{ fp.noPhoto }}" hint-placeholder-val="{{ false }}"><div style="width:56px;height:56px;border-radius:8px;flex-shrink:0;background:var(--neutral-200);display:flex;align-items:center;justify-content:center;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-800)">{{ fp.initials }}</div></sc-if>
+            <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:3px">
+              <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:18px;color:var(--brand-primary-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ fp.name }}</span>
+              <span style="font-size:13px;color:var(--neutral-800)">Matrícula <b style="color:var(--neutral-900)">{{ fp.matricula }}</b> · {{ fp.vinculo }}</span>
+              <sc-if value="{{ fp.hasRes }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px"><span style="font-weight:600;color:var(--neutral-900);white-space:nowrap">Reserva {{ fp.resId }}</span><span style="padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap;background:{{ fp.pillBg }};color:{{ fp.pillColor }}">{{ fp.statusLabel }}</span></div>
+              </sc-if>
+              <span style="font-size:12px;color:var(--neutral-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ fp.feira }}</span>
+            </div>
+          </div>
+          <span style="font-size:15px;line-height:1.4;color:var(--neutral-800)">{{ rs.help }}</span>
+          <sc-for list="{{ rs.list }}" as="r" hint-placeholder-count="2">
+            <div onClick="{{ r.onClick }}" style="border:1px solid var(--neutral-400);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;background:var(--neutral-0)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:18px;color:var(--neutral-900)">Reserva {{ r.id }}</span><span style="padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:{{ r.pillBg }};color:{{ r.pillColor }};white-space:nowrap">{{ r.statusLabel }}</span></div>
+              <span style="font-size:13px;color:var(--neutral-800)">Confirmada em {{ r.confirmedAt }} · {{ r.productCount }}</span>
+              <span style="font-size:13px;color:var(--neutral-900);text-wrap:pretty"><b>Doações:</b> {{ r.donationSummary }}</span>
+              <span style="font-size:14px;font-weight:600;color:var(--brand-primary-500)">{{ r.cta }} ›</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- FEIRA: RETIRADA -->
+    <sc-if value="{{ is.feiraRetirada }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Retirada Feira Solidária" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px"><button type="button" onClick="{{ fr.back }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button><span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Retirada Feira Solidária</span></div>
+        <div style="flex:1;overflow-y:auto;padding:16px 24px 24px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:8px;background:var(--neutral-50);border:1px solid var(--neutral-200)">
+            <sc-if value="{{ fp.hasPhoto }}" hint-placeholder-val="{{ true }}"><div style="width:56px;height:56px;border-radius:8px;flex-shrink:0;background:url({{ fp.photo }}) center/cover no-repeat,var(--neutral-200)"></div></sc-if>
+            <sc-if value="{{ fp.noPhoto }}" hint-placeholder-val="{{ false }}"><div style="width:56px;height:56px;border-radius:8px;flex-shrink:0;background:var(--neutral-200);display:flex;align-items:center;justify-content:center;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-800)">{{ fp.initials }}</div></sc-if>
+            <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:3px">
+              <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:18px;color:var(--brand-primary-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ fp.name }}</span>
+              <span style="font-size:13px;color:var(--neutral-800)">Matrícula <b style="color:var(--neutral-900)">{{ fp.matricula }}</b> · {{ fp.vinculo }}</span>
+              <sc-if value="{{ fp.hasRes }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px"><span style="font-weight:600;color:var(--neutral-900);white-space:nowrap">Reserva {{ fp.resId }}</span><span style="padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap;background:{{ fp.pillBg }};color:{{ fp.pillColor }}">{{ fp.statusLabel }}</span></div>
+              </sc-if>
+              <span style="font-size:12px;color:var(--neutral-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ fp.feira }}</span>
+            </div>
+          </div>
+          <div style="border:1px solid var(--neutral-400);border-radius:8px;overflow:hidden;flex-shrink:0">
+            <div style="padding:16px 16px 12px;display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;align-items:center;gap:8px"><span style="width:24px;height:24px;border-radius:999px;background:var(--brand-primary-500);color:var(--neutral-0);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0">1</span><span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap">Doações necessárias</span></div>
+              <span style="font-size:14px;line-height:1.4;color:var(--neutral-800);text-wrap:pretty">Confira as doações entregues pelo associado e marque os itens recebidos.</span>
+            </div>
+            <sc-if value="{{ fr.hasDonations }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:0 16px 12px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:var(--neutral-900)">{{ fr.donProgress }}</span><div style="height:6px;border-radius:999px;background:var(--neutral-200);overflow:hidden"><div style="height:100%;width:{{ fr.donPct }};background:var(--brand-primary-500);border-radius:999px;transition:width .3s"></div></div></div>
+              <sc-for list="{{ fr.donations }}" as="d" hint-placeholder-count="2">
+                <div onClick="{{ d.onToggle }}" role="checkbox" aria-checked="{{ d.ariaChecked }}" style="border-top:1px solid var(--neutral-200);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;background:{{ d.bg }}">
+                  <div style="padding-top:2px;flex-shrink:0"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.CheckboxBase" checked="{{ d.checked }}" indeterminate="off" hint-size="20px,20px"></x-import></div>
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+                    <span style="font-weight:600;font-size:16px;color:var(--neutral-900)">{{ d.label }}</span>
+                    <span style="font-size:12px;line-height:1.4;color:var(--neutral-800);text-wrap:pretty">{{ d.origin }}</span>
+                    <span style="font-size:12px;font-weight:600;color:{{ d.stateColor }}">{{ d.stateText }}</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0"><span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:28px;line-height:1;color:var(--brand-primary-500)">{{ d.qty }}</span><span style="font-size:12px;color:var(--neutral-800)">{{ d.unit }}</span></div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ fr.donDone }}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid var(--neutral-200);padding:12px 16px;background:var(--status-success-50);color:var(--status-success-700);font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center"><span style="width:20px;height:20px;border-radius:999px;background:var(--status-success-500);display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="assets/icons/check.svg" alt="" style="width:14px;height:14px;filter:invert(1)"></span>Doações conferidas</div></sc-if>
+            </sc-if>
+            <sc-if value="{{ fr.noDonations }}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid var(--neutral-200);padding:14px 16px;background:var(--neutral-50);font-size:14px;font-weight:600;color:var(--neutral-900)">Esta reserva não possui exigência de doação.</div></sc-if>
+          </div>
+          <div style="border:1px solid var(--neutral-400);border-radius:8px;overflow:hidden;flex-shrink:0">
+            <div style="padding:16px 16px 12px;display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;align-items:center;gap:8px"><span style="width:24px;height:24px;border-radius:999px;background:var(--brand-primary-500);color:var(--neutral-0);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0">2</span><span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap">Itens para retirar</span></div>
+              <span style="font-size:14px;line-height:1.4;color:var(--neutral-800);text-wrap:pretty">Confira os produtos reservados e marque os itens entregues ao associado.</span>
+            </div>
+            <sc-if value="{{ fr.productsLocked }}" hint-placeholder-val="{{ true }}"><div style="margin:0 16px 12px;border-radius:8px;background:var(--status-warning-100);color:var(--status-warning-700);font-size:13px;font-weight:600;padding:10px 12px;line-height:1.4">Conclua a conferência das doações para confirmar a entrega dos produtos.</div></sc-if>
+            <div style="padding:0 16px 12px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:var(--neutral-900)">{{ fr.prodProgress }}</span><div style="height:6px;border-radius:999px;background:var(--neutral-200);overflow:hidden"><div style="height:100%;width:{{ fr.prodPct }};background:var(--brand-primary-500);border-radius:999px;transition:width .3s"></div></div></div>
+            <sc-for list="{{ fr.products }}" as="p" hint-placeholder-count="2">
+              <div onClick="{{ p.onToggle }}" role="checkbox" aria-checked="{{ p.ariaChecked }}" aria-disabled="{{ p.ariaDisabled }}" style="border-top:1px solid var(--neutral-200);padding:14px 16px;display:flex;gap:12px;align-items:center;cursor:{{ p.cursor }};background:{{ p.bg }}">
+                <div style="flex-shrink:0"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.CheckboxBase" checked="{{ p.checked }}" state="{{ p.cbState }}" indeterminate="off" hint-size="20px,20px"></x-import></div>
+                <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}"><div role="img" aria-label="{{ p.name }}" style="width:56px;height:56px;border-radius:8px;flex-shrink:0;border:1px solid var(--neutral-200);background:url({{ p.img }}) center/cover no-repeat,var(--neutral-200)"></div></sc-if>
+                <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}"><div style="width:56px;height:56px;border-radius:8px;background:var(--neutral-200);display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="assets/icons/checkroom.svg" alt="" style="width:26px;height:26px;opacity:0.7"></div></sc-if>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+                  <span style="font-weight:600;font-size:15px;color:var(--neutral-900);text-wrap:pretty">{{ p.name }}</span>
+                  <span style="font-size:12px;color:var(--neutral-800)">{{ p.origem }}</span>
+                  <span style="font-size:13px;font-weight:600;color:var(--neutral-900)">Tamanho {{ p.size }}{{ p.variation }}</span>
+                  <span style="font-size:12px;font-weight:600;color:{{ p.stateColor }}">{{ p.stateText }}</span>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0"><span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:28px;line-height:1;color:var(--brand-primary-500)">{{ p.qty }}</span><span style="font-size:12px;color:var(--neutral-800)">{{ p.unit }}</span></div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ fr.prodDone }}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid var(--neutral-200);padding:12px 16px;background:var(--status-success-50);color:var(--status-success-700);font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center"><span style="width:20px;height:20px;border-radius:999px;background:var(--status-success-500);display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="assets/icons/check.svg" alt="" style="width:14px;height:14px;filter:invert(1)"></span>Produtos conferidos</div></sc-if>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--neutral-400);padding:12px 24px 35px;display:flex;flex-direction:column;gap:8px">
+          <sc-if value="{{ fr.hasPending }}" hint-placeholder-val="{{ true }}"><span style="text-align:center;font-size:13px;font-weight:500;color:var(--neutral-800)">{{ fr.pendingText }}</span></sc-if>
+          <div onClick="{{ fr.confirm }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Confirmar Retirada" state="{{ fr.confirmState }}" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+          <div onClick="{{ goOcorrencia }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Reportar Ocorrência" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- FEIRA: ESTADOS -->
+    <sc-if value="{{ is.feiraStatus }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Feira - Estado da reserva" style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:59px">
+        <div style="height:56px;flex-shrink:0;border-bottom:1px solid var(--neutral-400);display:flex;align-items:center;gap:16px;padding:0 24px"><button type="button" onClick="{{ fs.back }}" aria-label="Voltar" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;color:var(--neutral-900)"><img src="assets/icons/chevron_left.svg" alt="" style="width:28px;height:28px;flex-shrink:0;display:block"></button><span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ fs.header }}</span></div>
+        <div style="flex:1;overflow-y:auto;padding:16px 24px 24px;display:flex;flex-direction:column;gap:16px">
+          <sc-if value="{{ fs.hasPerson }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:8px;background:var(--neutral-50);border:1px solid var(--neutral-200)">
+            <sc-if value="{{ fp.hasPhoto }}" hint-placeholder-val="{{ true }}"><div style="width:56px;height:56px;border-radius:8px;flex-shrink:0;background:url({{ fp.photo }}) center/cover no-repeat,var(--neutral-200)"></div></sc-if>
+            <sc-if value="{{ fp.noPhoto }}" hint-placeholder-val="{{ false }}"><div style="width:56px;height:56px;border-radius:8px;flex-shrink:0;background:var(--neutral-200);display:flex;align-items:center;justify-content:center;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--neutral-800)">{{ fp.initials }}</div></sc-if>
+            <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:3px">
+              <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:18px;color:var(--brand-primary-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ fp.name }}</span>
+              <span style="font-size:13px;color:var(--neutral-800)">Matrícula <b style="color:var(--neutral-900)">{{ fp.matricula }}</b> · {{ fp.vinculo }}</span>
+              <sc-if value="{{ fp.hasRes }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px"><span style="font-weight:600;color:var(--neutral-900);white-space:nowrap">Reserva {{ fp.resId }}</span><span style="padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap;background:{{ fp.pillBg }};color:{{ fp.pillColor }}">{{ fp.statusLabel }}</span></div>
+              </sc-if>
+              <span style="font-size:12px;color:var(--neutral-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ fp.feira }}</span>
+            </div>
+          </div></sc-if>
+          <div style="border-radius:8px;padding:20px 16px;background:{{ fs.tint }};display:flex;flex-direction:column;gap:8px;text-align:center">
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:26px;line-height:1.25;color:{{ fs.color }}">{{ fs.title }}</span>
+            <span style="font-size:15px;font-weight:500;line-height:1.45;color:var(--neutral-900);text-wrap:pretty">{{ fs.text }}</span>
+          </div>
+          <sc-if value="{{ fs.hasRows }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:600;font-size:14px;color:var(--neutral-800)">{{ fs.rowsTitle }}</span><div style="border:1px solid var(--neutral-400);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:14px"><sc-for list="{{ fs.rows }}" as="r" hint-placeholder-count="3"><span style="color:var(--neutral-800)">{{ r.k }}</span><span style="font-weight:600;color:var(--neutral-900);text-wrap:pretty">{{ r.v }}</span></sc-for></div></div>
+          </sc-if>
+          <sc-for list="{{ fs.lists }}" as="l" hint-placeholder-count="0">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-weight:600;font-size:14px;color:var(--neutral-800)">{{ l.title }}</span>
+              <div style="border:1px solid var(--neutral-400);border-radius:8px;overflow:hidden"><sc-for list="{{ l.items }}" as="it" hint-placeholder-count="2"><div style="padding:12px 14px;border-top:1px solid var(--neutral-200);margin-top:-1px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--neutral-900)"><sc-if value="{{ it.hasImg }}" hint-placeholder-val="{{ false }}"><div style="width:40px;height:40px;border-radius:8px;flex-shrink:0;background:url({{ it.img }}) center/cover no-repeat,var(--neutral-200)"></div></sc-if><span style="flex:1;min-width:0">{{ it.k }}</span><b style="white-space:nowrap">{{ it.v }}</b></div></sc-for></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="border-top:1px solid var(--neutral-400);padding:12px 24px 35px;display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ fs.actions }}" as="a" hint-placeholder-count="2">
+            <sc-if value="{{ a.primary }}" hint-placeholder-val="{{ false }}"><div onClick="{{ a.onClick }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="{{ a.label }}"  icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div></sc-if>
+            <sc-if value="{{ a.ghost }}" hint-placeholder-val="{{ true }}"><div onClick="{{ a.onClick }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="{{ a.label }}" type="ghost"  icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div></sc-if>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- MODAL: CONFIRMAR RETIRADA -->
+    <sc-if value="{{ fc.open }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:40;background:rgba(35,39,51,0.55);display:flex;align-items:center;justify-content:center;padding:24px">
+        <div style="width:100%;border-radius:24px;background:var(--neutral-0);overflow:hidden;display:flex;flex-direction:column">
+          <div style="padding:28px 24px 8px;display:flex;flex-direction:column;gap:10px;text-align:center">
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:28px;line-height:1.25;color:var(--brand-primary-500)">Confirmar retirada?</span>
+            <span style="font-size:16px;font-weight:500;line-height:1.45;color:var(--neutral-800);text-wrap:pretty">Você confirma o recebimento das doações e a entrega de todos os produtos desta reserva?</span>
+            <div style="margin-top:6px;border-radius:8px;background:var(--neutral-50);border:1px solid var(--neutral-200);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;text-align:left;font-size:13px"><sc-for list="{{ fc.rows }}" as="r" hint-placeholder-count="4"><span style="color:var(--neutral-800)">{{ r.k }}</span><span style="font-weight:600;color:var(--neutral-900)">{{ r.v }}</span></sc-for></div>
+          </div>
+          <div style="padding:16px 24px 24px;display:flex;flex-direction:column;gap:8px">
+            <div onClick="{{ fc.confirm }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Confirmar retirada"  icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+            <div onClick="{{ fc.back }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Voltar" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- MODAL: TIPO DE RETIRADA -->
+    <sc-if value="{{ kitPick }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:40;background:rgba(35,39,51,0.55);display:flex;align-items:center;justify-content:center;padding:24px" onClick="{{ closeKitPick }}">
+        <div onClick="{{ stop }}" style="width:100%;border-radius:16px;background:var(--neutral-0);overflow:hidden">
+          <div style="padding:24px;border-bottom:1px solid var(--neutral-400);text-align:center;font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:24px;color:var(--brand-primary-500)">Selecione o tipo de Retirada</div>
+          <div style="padding:24px;display:flex;flex-direction:column;gap:16px">
+            <div onClick="{{ pickIndividual }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Individual" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+            <div onClick="{{ pickFamiliar }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="Familiar" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- MODAL: SUCESSO / ERRO -->
+    <sc-if value="{{ hasModal }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:40;background:rgba(35,39,51,0.55);display:flex;align-items:center;justify-content:center;padding:24px">
+        <div style="width:100%;border-radius:24px;background:var(--neutral-0);overflow:hidden;display:flex;flex-direction:column">
+          <div style="height:150px;background:{{ modal.tint }};border-radius:0 0 50% 50% / 0 0 28px 28px;display:flex;align-items:center;justify-content:center">
+            <sc-if value="{{ modal.isError }}" hint-placeholder-val="{{ false }}"><span style="width:76px;height:76px;border-radius:999px;background:var(--status-error-500);display:flex;align-items:center;justify-content:center"><img src="assets/icons/close.svg" alt="" style="width:44px;height:44px;filter:invert(1)"></span></sc-if><sc-if value="{{ modal.isSuccess }}" hint-placeholder-val="{{ true }}"><span style="width:76px;height:76px;border-radius:999px;background:var(--status-success-500);display:flex;align-items:center;justify-content:center"><img src="assets/icons/check.svg" alt="" style="width:44px;height:44px;filter:invert(1)"></span></sc-if>
+          </div>
+          <div style="padding:28px 28px 8px;display:flex;flex-direction:column;gap:10px;text-align:center">
+            <span style="font-family:'Roboto Condensed',sans-serif;font-weight:600;font-size:28px;line-height:1.25;color:{{ modal.color }}">{{ modal.title }}</span>
+            <span style="font-size:16px;font-weight:500;line-height:1.45;color:var(--neutral-800);text-wrap:pretty">{{ modal.text }}</span>
+            <sc-if value="{{ modal.hasRows }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:6px;border-radius:8px;background:var(--neutral-50);border:1px solid var(--neutral-200);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;text-align:left;font-size:13px"><sc-for list="{{ modal.rows }}" as="r" hint-placeholder-count="4"><span style="color:var(--neutral-800)">{{ r.k }}</span><span style="font-weight:600;color:var(--neutral-900)">{{ r.v }}</span></sc-for></div>
+            </sc-if>
+          </div>
+          <div style="padding:16px 24px 24px;display:flex;flex-direction:column;gap:8px">
+            <sc-if value="{{ modal.isPrimary }}" hint-placeholder-val="{{ false }}"><div onClick="{{ modalAction }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="{{ modal.action }}"  icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div></sc-if>
+            <sc-if value="{{ modal.isGhost }}" hint-placeholder-val="{{ true }}"><div onClick="{{ modalAction }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="{{ modal.action }}" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div></sc-if>
+            <sc-if value="{{ modal.hasAction2 }}" hint-placeholder-val="{{ false }}"><div onClick="{{ modalAction2 }}" style="cursor:pointer;display:flex"><x-import component-from-global-scope="AppaiDesignSystem_1848e7.Buttons" label2="{{ modal.action2 }}" type="ghost" icon-left="{{ false }}" icon-right2="{{ false }}" size="lg" width="full" dc-props="{{ btnFull }}" style="width:100%" hint-size="100%,56px"></x-import></div></sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- LOADING -->
+    <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:50;background:rgba(255,255,255,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px">
+        {{ spinner }}
+        <span style="font-weight:600;font-size:15px;color:var(--neutral-800);white-space:nowrap">{{ loadingText }}</span>
+      </div>
+    </sc-if>
+
+    <!-- HOME INDICATOR -->
+    <div style="position:absolute;left:127px;bottom:10px;width:139px;height:5px;border-radius:100px;background:{{ homeBarColor }};z-index:60;pointer-events:none"></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;eventMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;presenca&quot;,&quot;kit&quot;,&quot;feira&quot;],&quot;default&quot;:&quot;presenca&quot;,&quot;tsType&quot;:&quot;\&quot;presenca\&quot; | \&quot;kit\&quot; | \&quot;feira\&quot;&quot;,&quot;section&quot;:&quot;Fluxo&quot;},&quot;networkError&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Fluxo&quot;},&quot;showTestData&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Protótipo&quot;}}">
+const PHOTO = 'assets/associada.png';
+const DB = {
+  maria: { id: 'maria', name: 'Maria Joana da Silva', matricula: '15548954-01', cpf: '123.456.789-00', pcd: false, photo: PHOTO,
+    tags: ['Titular', 'Gratuito - Idoso', 'Primeira vez utilizando a APPAI', 'Primeira vez utilizando o Benefício'], cat: 'idoso' },
+  familia: { id: 'familia', name: 'João Carlos da Silva', matricula: '22004417-01', cpf: '987.654.321-00', photo: PHOTO, tags: ['Titular'],
+    family: [
+      { id: 'joao', name: 'João Carlos da Silva Pereira', setor: 'Setor A', titular: true, diferenciado: true, matricula: '22004417-01', vinculo: 'Titular', ingresso: 'Diferenciado' },
+      { id: 'marina', name: 'Marina Carla Sainz', setor: 'Setor A', diferenciado: true, matricula: '22004417-02', vinculo: 'Cônjuge', ingresso: 'Diferenciado' },
+      { id: 'marco', name: 'Marco Camargo', setor: 'Setor B', pcd: true, acompanhantes: 1, matricula: '22004417-03', vinculo: 'Dependente', ingresso: 'PCD + 1 acompanhante' },
+      { id: 'joana', name: 'Joana Flores', setor: 'Setor B', matricula: '22004417-04', vinculo: 'Dependente', ingresso: 'Inteira' },
+    ] },
+};
+const EVENTS = [
+  { id: 'pericles', title: 'Simplesmente Péricles', date: '10/11/2023', time: '19h', place: 'Camarote Vila Flores', img: 'assets/evento-pericles.png', open: true, day: 'hoje' },
+  { id: 'roupanova', title: 'Roupa Nova 40 Anos', date: '10/11/2023', time: '22h', place: '“Local do Evento”', img: 'assets/evento-roupanova.png', open: false, release: '21:45', day: 'hoje' },
+];
+const LOREM = [
+  'Lorem ipsum dolor sit amet consectetur. In ipsum ipsum interdum ut venenatis pulvinar. Sed a fringilla velit pharetra diam leo porttitor luctus. Est tortor eu ut tempor risus felis pharetra etiam. Varius eget cras in sed et.',
+  'At commodo semper enim pretium at nibh. Auctor et urna morbi neque quam pellentesque sem pharetra. Lacus cursus velit potenti nulla massa lectus malesuada. Scelerisque sodales nulla faucibus vitae amet cursus non tristique.',
+  'Proin ultrices mattis sed urna eget malesuada arcu. Malesuada nec nulla velit egestas tellus amet. Eros aliquam viverra id rhoncus. Tortor id scelerisque sed cursus. Ipsum odio semper molestie suspendisse augue id aliquet.',
+  'Et eget non enim adipiscing at sodales cursus tincidunt. A lectus sit in molestie sit proin vivamus. Tincidunt volutpat quis urna tempus. Congue nullam sed id vel et metus velit a. Nulla pellentesque sed vel fermentum et etiam non et tincidunt.',
+  'Mauris vel feugiat elementum et mauris metus aliquam enim. Risus auctor praesent erat quisque dui cursus interdum non tellus. Massa consectetur sapien sapien tristique urna velit imperdiet egestas ultricies.',
+];
+EVENTS.push(
+  { id: 'feira-dez', mode: 'feira', title: 'Feira Solidária — Dezembro', date: '12/12/2026', time: '9h às 14h', place: 'Sede Appai', img: 'assets/feira/banner-feira-solidaria.jpg', open: true, phase: 'aberta', day: 'hoje' },
+  { id: 'feira-caminhada', mode: 'feira', title: 'Feira Solidária — Caminhada Appai', date: '12/12/2026', time: '7h às 11h', place: 'Aterro do Flamengo', activity: 'Caminhada Appai 2026', requiresInscription: true, img: 'assets/feira/campanha_caminhadas_2025.jpg', open: true, phase: 'aberta', day: 'hoje' },
+  { id: 'feira-nov', mode: 'feira', title: 'Feira Solidária — Novembro', date: '28/11/2026', time: '9h às 14h', place: 'Sede Appai', img: 'assets/feira/campanha_feira_solidaria.jpg', open: false, phase: 'encerrada', day: 'hoje' },
+  { id: 'feira-natal', mode: 'feira', title: 'Feira Solidária — Corrida de Natal', date: '19/12/2026', time: '8h às 12h', place: 'Local da atividade vinculada', activity: 'Corrida de Natal Appai', requiresInscription: true, img: 'assets/feira/campanha_corrida_associado.jpg', open: false, phase: 'aguardando', release: '8h', day: 'amanha' },
+);
+const DON = { leite: { type: 'Leite em pó', spec: '400 g', unit: 'lata', unitPl: 'latas' }, arroz: { type: 'Arroz', spec: '1 kg', unit: 'pacote', unitPl: 'pacotes' }, feijao: { type: 'Feijão', spec: '1 kg', unit: 'pacote', unitPl: 'pacotes' } };
+const CAMISA_IMG = { 'Camisa Movimento que Transforma': 'camisa_movimento_verde', 'Camisa Appai 2023': 'camisa_circuito_azul', 'Camisa Appai 2024': 'camisa_corrida_laranja', 'Camisa Educadores Appai': 'camisa_comunidade_vermelha', 'Camisa Caminhada Appai 2026': 'camisa_desafio_roxa' };
+const PR = (name, origem, size, qty, dons, variation) => ({ name, origem, size, qty, dons, variation, img: CAMISA_IMG[name] ? 'assets/feira/' + CAMISA_IMG[name] + '.jpg' : '' });
+const FEIRA_PEOPLE = {
+  ana: { id: 'ana', name: 'Ana Paula Ribeiro', matricula: '30118822-01', cpf: '111.111.111-11', vinculo: 'Titular' },
+  pedro: { id: 'pedro', name: 'Pedro Henrique Lima', matricula: '30220190-01', cpf: '222.222.222-22', vinculo: 'Titular' },
+  luiza: { id: 'luiza', name: 'Luiza Martins', matricula: '30331475-01', cpf: '333.333.333-33', vinculo: 'Titular' },
+  roberto: { id: 'roberto', name: 'Roberto Alves', matricula: '30440912-01', cpf: '444.444.444-44', vinculo: 'Titular' },
+  fernanda: { id: 'fernanda', name: 'Fernanda Costa', matricula: '30551208-01', cpf: '555.555.555-55', vinculo: 'Titular' },
+  bruno: { id: 'bruno', name: 'Bruno Souza', matricula: '30660344-01', cpf: '666.666.666-66', vinculo: 'Titular' },
+  carla: { id: 'carla', name: 'Carla Dias', matricula: '30770561-01', cpf: '777.777.777-77', vinculo: 'Titular' },
+  marcos: { id: 'marcos', name: 'Marcos Teixeira', matricula: '30880237-01', cpf: '888.888.888-88', vinculo: 'Titular' },
+  sofia: { id: 'sofia', name: 'Sofia Andrade', matricula: '30990418-01', cpf: '999.999.999-99', vinculo: 'Titular' },
+};
+const FEIRA_RES = [
+  { id: 'R-2026-0412', personId: 'maria', feiraId: 'feira-dez', status: 'confirmada', confirmedAt: '28/11/2026', products: [PR('Camisa Movimento que Transforma', 'Edição 2025', 'M', 1, [['leite', 2]])] },
+  { id: 'R-2026-0398', personId: 'familia', feiraId: 'feira-dez', status: 'confirmada', confirmedAt: '25/11/2026', products: [PR('Camisa Appai 2023', 'Edição 2023', 'M', 2, [['leite', 2]]), PR('Camisa Appai 2024', 'Edição 2024', 'G', 1, [['arroz', 1]])] },
+  { id: 'R-2026-0457', personId: 'familia', feiraId: 'feira-dez', status: 'confirmada', confirmedAt: '30/11/2026', products: [PR('Camisa Appai 2024', 'Edição 2024', 'M', 2, [['feijao', 1]]), PR('Camisa Appai 2024', 'Edição 2024', 'G', 1, [['feijao', 1]])] },
+  { id: 'R-2026-0465', personId: 'familia', feiraId: 'feira-caminhada', status: 'confirmada', confirmedAt: '01/12/2026', products: [PR('Camisa Caminhada Appai 2026', 'Caminhada Appai 2026', 'G', 1, [['arroz', 1]])] },
+  { id: 'R-2026-0301', personId: 'ana', feiraId: 'feira-dez', status: 'retirada', confirmedAt: '20/11/2026', products: [PR('Camisa Educadores Appai', 'Edição 2024', 'G', 2, [['leite', 2]])], retirada: { at: '12/12/2026 às 09:42', by: 'Carlos Menezes', method: 'QR Code' } },
+  { id: 'R-2026-0420', personId: 'luiza', feiraId: 'feira-natal', status: 'confirmada', confirmedAt: '02/12/2026', products: [PR('Camisa Movimento que Transforma', 'Edição 2025', 'P', 1, [['leite', 2]])] },
+  { id: 'R-2026-0388', personId: 'roberto', feiraId: 'feira-dez', status: 'cancelada', confirmedAt: '22/11/2026', cancelledAt: '05/12/2026', cancelReason: 'Cancelada pelo associado no Portal do Associado', products: [PR('Camisa Appai 2023', 'Edição 2023', 'G', 1, [['leite', 2]])] },
+  { id: 'R-2026-0430', personId: 'fernanda', feiraId: 'feira-dez', status: 'confirmada', confirmedAt: '29/11/2026', products: [PR('Camisa Movimento que Transforma', 'Edição 2025', 'M', 1, [['leite', 2]]), PR('Camisa Educadores Appai', 'Edição 2024', 'G', 2, [['leite', 2], ['arroz', 1]])] },
+  { id: 'R-2026-0441', personId: 'bruno', feiraId: 'feira-dez', status: 'confirmada', confirmedAt: '27/11/2026', products: [PR('Camisa Appai 2024', 'Edição 2024', 'M', 1, [['leite', 2], ['feijao', 1]]), PR('Camisa Educadores Appai', 'Edição 2024', 'M', 1, [['arroz', 2]])] },
+  { id: 'R-2026-0450', personId: 'carla', feiraId: 'feira-dez', status: 'confirmada', confirmedAt: '26/11/2026', failOnce: true, products: [PR('Camisa Appai 2023', 'Edição 2023', 'GG', 1, [['leite', 2]])] },
+  { id: 'R-2026-0460', personId: 'marcos', feiraId: 'feira-caminhada', status: 'bloqueada', confirmedAt: '03/12/2026', eligibility: 'Inscrição na atividade Caminhada Appai 2026 não confirmada.', inscription: 'Pendente de confirmação', products: [PR('Camisa Caminhada Appai 2026', 'Caminhada Appai 2026', 'M', 1, [['arroz', 1]])] },
+  { id: 'R-2026-0377', personId: 'sofia', feiraId: 'feira-dez', status: 'expirada', confirmedAt: '15/11/2026', deadline: '10/12/2026', products: [PR('Camisa Appai 2024', 'Edição 2024', 'P', 1, [['leite', 2]])] },
+];
+const FEIRA_BASE = {
+  'feira-dez': { confirmadas: 120, retiradas: 74, canceladas: 6, naoRetiradas: 2, reservados: 250, entregues: 180, doacoes: { leite: [400, 280], arroz: [100, 65], feijao: [80, 50] }, ocorrencias: 3 },
+  'feira-caminhada': { confirmadas: 60, retiradas: 22, canceladas: 2, naoRetiradas: 0, reservados: 90, entregues: 30, doacoes: { arroz: [90, 30] }, ocorrencias: 1 },
+  'feira-nov': { confirmadas: 100, retiradas: 91, canceladas: 4, naoRetiradas: 9, reservados: 210, entregues: 195, doacoes: { leite: [300, 290], arroz: [80, 76] }, ocorrencias: 5 },
+  'feira-natal': { confirmadas: 40, retiradas: 0, canceladas: 0, naoRetiradas: 0, reservados: 64, entregues: 0, doacoes: { leite: [120, 0] }, ocorrencias: 0 },
+};
+const FEIRA_MOTIVOS = ['Associado sem reserva', 'Reserva vinculada a outra feira', 'Reserva já retirada', 'Doação insuficiente', 'Doação incorreta', 'Doação fora das especificações', 'Produto reservado não encontrado', 'Tamanho indisponível', 'Quantidade divergente', 'Produto danificado', 'Dados divergentes', 'QR Code não reconhecido', 'Problema de conexão', 'Outro'];
+const FEIRA_TESTS = [['123.456.789-00', '1 · Reserva simples'], ['987.654.321-00', '2·3·13 · Múltiplas reservas'], ['111.111.111-11', '4 · Já retirada'], ['222.222.222-22', '5 · Sem reserva'], ['333.333.333-33', '6 · Outra feira'], ['444.444.444-44', '7 · Cancelada'], ['666.666.666-66', '8·9 · Doação / produto'], ['777.777.777-77', '10 · Erro de conexão'], ['888.888.888-88', '11 · Elegibilidade'], ['555.555.555-55', '12 · Doações consolidadas'], ['999.999.999-99', 'Expirada'], ['000.000.000-00', 'Não encontrado']];
+const BTN_FULL = { style: { width: '100%' } };
+const resKey = (r) => r.feiraId + ':' + r.id;
+const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const consolidate = (r) => { const m = {}; r.products.forEach(p => p.dons.forEach(([k, per]) => { const d = m[k] || (m[k] = { key: k, ...DON[k], qty: 0, origins: [] }); d.qty += per * p.qty; d.origins.push(p.name + ' ' + p.size + ' (' + p.qty + ' un. × ' + plural(per, DON[k].unit, DON[k].unitPl) + ')'); })); return Object.values(m); };
+const units = (r) => r.products.reduce((a, p) => a + p.qty, 0);
+const donSummary = (r) => { const d = consolidate(r); return d.length ? d.map(x => plural(x.qty, x.unit, x.unitPl) + ' de ' + x.type.toLowerCase() + ' (' + x.spec + ')').join(' · ') : 'Sem exigência de doação'; };
+const STATUS_UI = { confirmada: ['Aguardando retirada', 'var(--status-info-100)', 'var(--status-info-700)'], retirada: ['Retirada realizada', 'var(--status-success-100)', 'var(--status-success-700)'], cancelada: ['Cancelada', 'var(--status-error-100)', 'var(--status-error-700)'], expirada: ['Expirada', 'var(--neutral-200)', 'var(--neutral-900)'], bloqueada: ['Bloqueada', 'var(--status-warning-100)', 'var(--status-warning-700)'] };
+const TONES = { error: ['var(--status-error-100)', 'var(--status-error-700)'], warning: ['var(--status-warning-100)', 'var(--status-warning-700)'], info: ['var(--status-info-100)', 'var(--status-info-700)'], neutral: ['var(--neutral-200)', 'var(--neutral-900)'] };
+const MOTIVOS = ['Associado sem documento', 'Dados divergentes', 'QR Code não reconhecido', 'Familiar não listado', 'Outro'];
+const icon = (n) => 'assets/icons/' + n + '.svg';
+const nowHM = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+
+class Component extends DCLogic {
+  state = { screen: 'login', user: '', pass: '', showPass: false, keep: false, loginErr: false, termsChecked: false, termsAccepted: false,
+    tab: 'hoje', eventId: 'pericles', query: '', notFound: false, person: null, via: 'pesquisa', already: false, confirmedAt: '',
+    family: {}, expanded: {}, modal: null, kitPick: false, loading: false, loadingText: 'Carregando...', confirmed: {}, occMotivo: '', occDesc: '', occFrom: 'scanner', totFrom: 'evento',
+    fPerson: null, fMethod: 'pesquisa', fResId: null, fStatus: null, fConfirm: false, checks: {}, feiraRet: {}, failed: {}, feiraOcc: {} };
+
+  wait(text, ms, fn) { this.setState({ loading: true, loadingText: text }); clearTimeout(this._t); this._t = setTimeout(() => { this.setState({ loading: false }); fn(); }, ms); }
+  componentWillUnmount() { clearTimeout(this._t); }
+  curEvent() { return EVENTS.find(e => e.id === this.state.eventId) || EVENTS[0]; }
+  mode(ev) { ev = ev || this.curEvent(); if (ev.mode === 'feira') return 'feira'; return this.props.eventMode === 'kit' ? 'kit' : 'presenca'; }
+  kit() { return this.mode() === 'kit'; }
+  feira() { return this.mode() === 'feira'; }
+  colab() { return this.state.user ? 'Colaborador ' + this.state.user : 'Colaborador Appai'; }
+  effStatus(r) { return this.state.feiraRet[resKey(r)] ? 'retirada' : r.status; }
+  retInfo(r) { return this.state.feiraRet[resKey(r)] || r.retirada; }
+  curRes() { return FEIRA_RES.find(r => r.id === this.state.fResId); }
+  resHere(p) { const ev = this.curEvent(); return p ? FEIRA_RES.filter(r => r.personId === p.id && r.feiraId === ev.id) : []; }
+  lookupFeira(q) { const d = q.replace(/\D/g, ''); if (!d) return null; for (const p of [...Object.values(DB), ...Object.values(FEIRA_PEOPLE)]) if (d === p.cpf.replace(/\D/g, '') || d === p.matricula.replace(/\D/g, '')) return p; return null; }
+  feiraSearch = (method, preset) => {
+    const failFirst = this.props.networkError && !this._consultRetry;
+    this.wait('Consultando reservas...', 800, () => {
+      if (failFirst) { this._consultRetry = true; return this.go('feiraStatus', { fStatus: { kind: 'consultaErro', method, preset } }); }
+      this._consultRetry = false;
+      const p = preset || this.lookupFeira(this.state.query);
+      if (!p) return this.go('busca', { notFound: true });
+      this.feiraIdentify(p, method);
+    });
+  };
+  feiraIdentify(p, method) {
+    const ev = this.curEvent();
+    const all = FEIRA_RES.filter(r => r.personId === p.id), here = all.filter(r => r.feiraId === ev.id);
+    this.setState({ fPerson: p, fMethod: method, notFound: false, fResId: null });
+    if (!here.length) {
+      const other = all.find(r => r.feiraId !== ev.id && this.effStatus(r) === 'confirmada');
+      return this.go('feiraStatus', { fStatus: other ? { kind: 'outraFeira', resId: other.id } : { kind: 'semReserva' } });
+    }
+    if (here.length === 1) return this.openReserva(here[0]);
+    this.go('feiraReservas');
+  }
+  openReserva(r) {
+    const st = this.effStatus(r);
+    if (st === 'retirada') return this.go('feiraStatus', { fResId: r.id, fStatus: { kind: 'jaRetirada', resId: r.id } });
+    if (st !== 'confirmada') return this.go('feiraStatus', { fResId: r.id, fStatus: { kind: st, resId: r.id } });
+    const key = resKey(r), checks = this.state.checks[key] ? this.state.checks : { ...this.state.checks, [key]: { d: {}, p: {} } };
+    this.go('feiraRetirada', { fResId: r.id, checks });
+  }
+  setCheck(key, fn) { this.setState(st => { const c = st.checks[key] || { d: {}, p: {} }; return { checks: { ...st.checks, [key]: fn(c) } }; }); }
+  doRegister = () => {
+    if (this._busy) return; this._busy = true;
+    const r = this.curRes(), key = resKey(r), ev = this.curEvent(), retrying = this._retrying;
+    this.setState({ fConfirm: false });
+    this.wait(retrying ? 'Verificando status da reserva...' : 'Registrando retirada...', 900, () => {
+      this._busy = false; this._retrying = false;
+      if (this.state.feiraRet[key]) return this.go('feiraStatus', { fStatus: { kind: 'jaRetirada', resId: r.id } });
+      if (this.props.networkError || (r.failOnce && !this.state.failed[key])) {
+        return this.setState({ failed: { ...this.state.failed, [key]: true }, modal: { kind: 'error', title: 'Ops, ocorreu um erro!', text: 'Não foi possível registrar a retirada. Verifique sua conexão e tente novamente.', action: 'Tentar novamente', action2: 'Voltar', direct: true, retry: () => { this._retrying = true; this.doRegister(); } } });
+      }
+      const at = ev.date + ' às ' + nowHM(), p = this.state.fPerson, dons = consolidate(r);
+      const op = { opId: 'OP-' + Date.now().toString(36).toUpperCase(), feiraId: ev.id, reservaId: r.id, associadoId: p.matricula, produtos: r.products.map(x => ({ nome: x.name, tamanho: x.size, quantidade: x.qty })), doacoes: dons.map(d => ({ tipo: d.type, especificacao: d.spec, quantidade: d.qty })), colaborador: this.colab(), dataHora: at, metodo: this.state.fMethod };
+      console.info('[Appai Digital] registrarRetirada', op);
+      const checks = { ...this.state.checks }; delete checks[key];
+      const others = this.resHere(p).filter(x => x.id !== r.id && x.status === 'confirmada' && !this.state.feiraRet[resKey(x)]);
+      this.setState({ checks, feiraRet: { ...this.state.feiraRet, [key]: { at, by: this.colab(), method: this.state.fMethod === 'qr' ? 'QR Code' : 'CPF / Matrícula', opId: op.opId } },
+        modal: { kind: 'success', title: 'Retirada realizada!', text: 'As doações foram registradas e os produtos reservados foram entregues com sucesso.', primary: true,
+          rows: [{ k: 'Associado', v: p.name }, { k: 'Reserva', v: r.id }, { k: 'Produtos entregues', v: plural(units(r), 'unidade', 'unidades') }, { k: 'Data e horário', v: at }, { k: 'Operação', v: op.opId }],
+          action: 'Próxima retirada', next: () => this.go('scanner', { query: '', notFound: false, fPerson: null, fResId: null, fStatus: null }),
+          action2: others.length ? 'Consultar outras reservas' : null, next2: () => this.go('feiraReservas') } });
+    });
+  };
+  go(screen, extra) { this.setState({ screen, ...(extra || {}) }); }
+
+  doLogin = () => {
+    const { user, pass } = this.state;
+    if (!user.trim() || !pass.trim()) return this.setState({ loginErr: true });
+    this.wait('Entrando...', 800, () => this.go(this.state.termsAccepted ? 'eventos' : 'termos'));
+  };
+  logout = () => this.go('login', { pass: '', loginErr: false, modal: null });
+
+  lookup(q) {
+    const d = q.replace(/\D/g, '');
+    if (!d) return null;
+    for (const p of Object.values(DB)) if (d === p.cpf.replace(/\D/g, '') || d === p.matricula.replace(/\D/g, '')) return p;
+    return null;
+  }
+  search = () => {
+    if (!this.state.query.replace(/\D/g, '')) return;
+    if (this.feira()) return this.feiraSearch('pesquisa');
+    this.wait('Buscando associado...', 700, () => {
+      const p = this.lookup(this.state.query);
+      if (!p) return this.setState({ notFound: true });
+      this.setState({ notFound: false, person: p, via: 'pesquisa' });
+      if (this.kit()) return this.setState({ kitPick: true });
+      if (p.family) return this.openFamily(p);
+      this.confirmIndividual(p, 'pesquisa');
+    });
+  };
+  openFamily(p) {
+    const fam = p.family || [{ id: p.id, name: p.name, setor: 'Setor A', titular: true, matricula: p.matricula, vinculo: 'Titular', ingresso: 'Gratuito - Idoso' }];
+    const family = {}; fam.forEach(m => { family[m.id] = !!this.state.confirmed[m.id]; });
+    this.go('familia', { family, expanded: {}, kitPick: false, familyList: fam });
+  }
+  confirmIndividual(p, via) {
+    if (this.props.networkError) return this.setState({ modal: { kind: 'error', title: 'Ops, ocorreu um erro!', text: 'Não conseguimos validar a presença da ' + p.name + '. Por favor, tente novamente.', action: 'Tentar Novamente', retry: () => this.confirmIndividual(p, via) } });
+    const prev = this.state.confirmed[p.id];
+    this.go('confirmado', { person: p, via, already: !!prev, confirmedAt: prev || '', confirmed: prev ? this.state.confirmed : { ...this.state.confirmed, [p.id]: nowHM() } });
+  }
+  scan = () => {
+    if (this.feira()) return this.wait('Lendo QR Code...', 700, () => { this.setState({ query: DB.maria.cpf }); this.feiraSearch('qr', DB.maria); });
+    this.wait('Lendo QR Code...', 900, () => {
+      const p = DB.maria;
+      this.setState({ person: p, query: p.cpf });
+      if (this.kit()) return this.setState({ kitPick: true, via: 'qr' });
+      this.confirmIndividual(p, 'qr');
+    });
+  };
+  confirmFamily = () => {
+    const ids = Object.keys(this.state.family).filter(k => this.state.family[k] && !this.state.confirmed[k]);
+    if (!ids.length) return;
+    const kit = this.kit();
+    if (this.props.networkError) return this.setState({ modal: { kind: 'error', title: 'Ops, ocorreu um erro!', text: kit ? 'Não conseguimos registrar a entrega dos kits. Por favor, tente novamente.' : 'Não conseguimos validar a presença dos familiares. Por favor, tente novamente.', action: 'Tentar Novamente', retry: this.confirmFamily } });
+    this.wait('Confirmando...', 800, () => {
+      const c = { ...this.state.confirmed }; ids.forEach(i => { c[i] = nowHM(); });
+      const n = ids.length;
+      this.setState({ confirmed: c, modal: { kind: 'success', title: kit ? 'Kit Entregue' : 'Presença Confirmada',
+        text: kit ? (n === 1 ? 'O kit foi entregue com sucesso.' : 'Os kits de ' + n + ' familiares foram entregues com sucesso.') : (n === 1 ? 'A presença do familiar foi confirmada com sucesso.' : 'A presença de ' + n + ' familiares foi confirmada com sucesso.'),
+        action: 'Fechar', next: () => this.go('scanner', { query: '', notFound: false }) } });
+    });
+  };
+  deliverKit = () => {
+    const p = this.state.person;
+    if (this.props.networkError) return this.setState({ modal: { kind: 'error', title: 'Ops, ocorreu um erro!', text: 'Não conseguimos registrar a entrega do kit da ' + p.name + '. Por favor, tente novamente.', action: 'Tentar Novamente', retry: this.deliverKit } });
+    this.wait('Registrando entrega...', 800, () => this.setState({ confirmed: { ...this.state.confirmed, [p.id]: nowHM() },
+      modal: { kind: 'success', title: 'Kit Entregue', text: 'O kit da ' + p.name + ' foi entregue com sucesso.', action: 'Fechar', next: () => this.go('scanner', { query: '' }) } }));
+  };
+  submitOcc = () => {
+    if (!this.state.occMotivo) return;
+    if (this.feira()) { const id = this.curEvent().id; return this.wait('Enviando...', 700, () => this.setState({ feiraOcc: { ...this.state.feiraOcc, [id]: (this.state.feiraOcc[id] || 0) + 1 }, modal: { kind: 'success', title: 'Ocorrência Reportada', text: 'A ocorrência foi registrada. A retirada não foi confirmada e a reserva permanece inalterada.', action: 'Voltar ao atendimento', next: () => this.go(this.state.occFrom, { occMotivo: '', occDesc: '' }) } })); }
+    this.wait('Enviando...', 700, () => this.setState({ modal: { kind: 'success', title: 'Ocorrência Reportada', text: 'A ocorrência foi registrada e será analisada pela equipe.', action: 'Fechar',
+      next: () => this.go(this.state.occFrom, { occMotivo: '', occDesc: '' }) } }));
+  };
+  modalAction = () => {
+    const m = this.state.modal; this.setState({ modal: null });
+    if (m && m.retry && m.direct) setTimeout(m.retry, 0);
+    else if (m && m.retry) setTimeout(() => this.wait('Tentando novamente...', 700, m.retry), 0);
+    else if (m && m.next) m.next();
+  };
+
+  modalAction2 = () => { const m = this.state.modal; this.setState({ modal: null }); if (m && m.next2 && m.action2 !== 'Voltar') m.next2(); };
+  feiraTotals() {
+    const ev = this.curEvent(), b = FEIRA_BASE[ev.id] || FEIRA_BASE['feira-dez'];
+    const done = FEIRA_RES.filter(r => r.feiraId === ev.id && this.state.feiraRet[resKey(r)]);
+    const n = done.length, u = done.reduce((a, r) => a + units(r), 0), rec = {};
+    done.forEach(r => consolidate(r).forEach(d => { rec[d.key] = (rec[d.key] || 0) + d.qty; }));
+    const ret = b.retiradas + n, ent = b.entregues + u, pct = Math.round(ret / b.confirmadas * 100) + '%';
+    return { pct,
+      reservas: [{ k: 'Confirmadas', v: b.confirmadas }, { k: 'Aguardando retirada', v: b.confirmadas - ret - b.naoRetiradas }, { k: 'Retiradas', v: ret }, { k: 'Canceladas', v: b.canceladas }, { k: 'Não retiradas', v: b.naoRetiradas }],
+      produtos: [{ k: 'Reservados', v: b.reservados }, { k: 'Entregues', v: ent }, { k: 'Aguardando retirada', v: b.reservados - ent }],
+      cats: [{ label: 'Camisas', reservadas: b.reservados, entregues: ent, pendentes: b.reservados - ent }],
+      doacoes: Object.keys(b.doacoes).map(k => { const [pv, rv] = b.doacoes[k], r2 = rv + (rec[k] || 0), D = DON[k]; return { label: D.type + ' — ' + D.spec, prev: pv + ' ' + D.unitPl, rec: r2 + ' ' + D.unitPl, pct: Math.min(100, Math.round(r2 / pv * 100)) + '%' }; }),
+      ocorrencias: b.ocorrencias + (this.state.feiraOcc[ev.id] || 0) };
+  }
+  feiraVals() {
+    const s = this.state, ev = this.curEvent(), p = s.fPerson, r = this.curRes(), key = r ? resKey(r) : null;
+    const fs0 = s.fStatus || {}, sr = fs0.resId ? FEIRA_RES.find(x => x.id === fs0.resId) : r;
+    const showRes = s.screen === 'feiraRetirada' || (s.screen === 'feiraStatus' && sr && fs0.kind !== 'outraFeira');
+    const stRes = showRes ? (s.screen === 'feiraRetirada' ? r : sr) : null;
+    const ui = stRes ? STATUS_UI[this.effStatus(stRes)] : null;
+    const fp = p ? { name: p.name, matricula: p.matricula, vinculo: p.vinculo || (p.tags && p.tags[0]) || 'Titular', hasPhoto: !!p.photo, noPhoto: !p.photo, photo: p.photo || '', initials: p.name.split(' ').filter(Boolean).map(w => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join(''),
+      hasRes: !!stRes, resId: stRes ? stRes.id : '', statusLabel: ui ? ui[0] : '', pillBg: ui ? ui[1] : '', pillColor: ui ? ui[2] : '', feira: ev.title } : { hasPhoto: false, noPhoto: true, initials: '', name: '', matricula: '', vinculo: '', feira: ev.title };
+    const multi = this.resHere(p).length > 1;
+    const toList = () => this.go('feiraReservas');
+    const nova = () => this.go('busca', { query: '', notFound: false, fPerson: null, fResId: null, fStatus: null });
+    // conferência
+    let fr = { back: () => (multi ? toList() : this.go('busca')) };
+    if (r && key) {
+      const c = s.checks[key] || { d: {}, p: {} }, dons = consolidate(r), dDone = dons.filter(d => c.d[d.key]).length, allD = dDone === dons.length;
+      const pDone = r.products.filter((x, i) => c.p[i]).length, allP = pDone === r.products.length;
+      const ok = allD && allP && ev.open && this.effStatus(r) === 'confirmada';
+      fr = { ...fr, hasDonations: dons.length > 0, noDonations: dons.length === 0, donDone: dons.length > 0 && allD, prodDone: allP,
+        donProgress: dDone + ' de ' + plural(dons.length, 'tipo de doação conferido', 'tipos de doação conferidos'), donPct: (dons.length ? Math.round(dDone / dons.length * 100) : 100) + '%',
+        prodProgress: pDone + ' de ' + plural(r.products.length, 'item conferido', 'itens conferidos'), prodPct: Math.round(pDone / r.products.length * 100) + '%',
+        productsLocked: !allD,
+        donations: dons.map(d => ({ label: d.type + ' — ' + d.spec, qty: d.qty, unit: d.qty === 1 ? d.unit : d.unitPl, origin: 'Origem: ' + d.origins.join(' · '), checked: c.d[d.key] ? 'on' : 'off', ariaChecked: c.d[d.key] ? 'true' : 'false',
+          bg: c.d[d.key] ? 'var(--status-success-50)' : 'var(--neutral-0)', stateText: c.d[d.key] ? '✓ Recebido integralmente' : 'Pendente', stateColor: c.d[d.key] ? 'var(--status-success-700)' : 'var(--neutral-800)',
+          onToggle: () => this.setCheck(key, cc => { const on = !cc.d[d.key]; return { d: { ...cc.d, [d.key]: on }, p: on ? cc.p : {} }; }) })),
+        products: r.products.map((x, i) => ({ img: x.img, hasImg: !!x.img, noImg: !x.img, name: x.name, origem: x.origem, size: x.size, variation: x.variation ? ' · ' + x.variation : '', qty: x.qty, unit: x.qty === 1 ? 'unidade' : 'unidades',
+          checked: c.p[i] ? 'on' : 'off', cbState: allD ? 'default' : 'disabled', cursor: allD ? 'pointer' : 'not-allowed', ariaChecked: c.p[i] ? 'true' : 'false', ariaDisabled: allD ? 'false' : 'true',
+          bg: c.p[i] ? 'var(--status-success-50)' : 'var(--neutral-0)', stateText: c.p[i] ? '✓ Entregue' : (allD ? 'Pendente' : 'Aguardando doações'), stateColor: c.p[i] ? 'var(--status-success-700)' : 'var(--neutral-800)',
+          onToggle: () => { if (!allD) return; this.setCheck(key, cc => ({ d: cc.d, p: { ...cc.p, [i]: !cc.p[i] } })); } })),
+        hasPending: !ok, pendingText: !ev.open ? 'A feira não está liberada para retiradas.' : !allD ? 'Confira todas as doações necessárias para continuar.' : !allP ? 'Confirme a entrega de todos os produtos reservados.' : '',
+        confirmState: ok ? 'default' : 'disabled', confirm: () => { if (ok && !this._busy) this.setState({ fConfirm: true }); } };
+    }
+    const fc = { open: s.fConfirm && !!r, back: () => this.setState({ fConfirm: false }), confirm: this.doRegister,
+      rows: r && p ? [{ k: 'Associado', v: p.name }, { k: 'Reserva', v: r.id }, { k: 'Produtos entregues', v: plural(units(r), 'unidade', 'unidades') }, { k: 'Doações recebidas', v: donSummary(r) }] : [] };
+    // lista de reservas
+    const rs = { help: 'Selecione a reserva que será atendida. Cada reserva é conferida e confirmada separadamente.', list: this.resHere(p).map(x => { const st = this.effStatus(x), u2 = STATUS_UI[st]; return { id: x.id, confirmedAt: x.confirmedAt, productCount: plural(units(x), 'produto', 'produtos'), donationSummary: donSummary(x), statusLabel: u2[0], pillBg: u2[1], pillColor: u2[2], cta: st === 'confirmada' ? 'Atender reserva' : 'Ver detalhes', onClick: () => this.openReserva(x) }; }) };
+    // estados
+    const A = (label, onClick, primary, outline) => ({ label, onClick, primary: !!primary, ghost: !primary, outline: outline || 'on' });
+    const occ = (m) => () => this.go('ocorrencia', { occFrom: 'feiraStatus', occMotivo: m });
+    let fs = { header: 'Realizar Retirada', back: () => (multi && sr ? toList() : this.go('busca')), hasPerson: !!p, hasRows: false, rows: [], rowsTitle: 'Detalhes', lists: [], actions: [] };
+    const k = fs0.kind;
+    const tone = (t) => ({ tint: TONES[t][0], color: TONES[t][1] });
+    if (k === 'consultaErro') fs = { ...fs, ...tone('error'), hasPerson: false, back: () => this.go('busca'), title: 'Não foi possível consultar as reservas', text: 'Verifique sua conexão e tente novamente. Nenhuma operação foi registrada.', actions: [A('Tentar novamente', () => this.feiraSearch(fs0.method, fs0.preset), true), A('Voltar', () => this.go('busca'), false, 'off')] };
+    else if (k === 'semReserva') fs = { ...fs, ...tone('neutral'), title: 'Nenhuma reserva encontrada', text: 'Este associado não possui produtos reservados para retirada nesta edição da Feira Solidária.', actions: [A('Realizar nova consulta', nova, true), A('Reportar ocorrência', occ('Associado sem reserva'), false, 'off')] };
+    else if (k === 'outraFeira' && sr) { const of = EVENTS.find(e => e.id === sr.feiraId); fs = { ...fs, ...tone('info'), title: 'Reserva vinculada a outra feira', text: 'Os produtos deste associado não estão disponíveis para retirada nesta edição. Oriente-o a comparecer à feira indicada abaixo.', hasRows: true, rowsTitle: 'Feira correta para retirada', rows: [{ k: 'Feira', v: of.title }, { k: 'Data', v: of.date }, { k: 'Horário', v: of.time }, { k: 'Local', v: of.place }, { k: 'Reserva', v: sr.id }], actions: [A('Realizar nova consulta', nova, true), A('Reportar ocorrência', occ('Reserva vinculada a outra feira'), false, 'off')] }; }
+    else if (k === 'jaRetirada' && sr) { const ri = this.retInfo(sr) || {}; fs = { ...fs, ...tone('warning'), title: 'Retirada já realizada', text: 'Os produtos desta reserva já foram entregues anteriormente.', hasRows: true, rows: [{ k: 'Associado', v: p ? p.name : '' }, { k: 'Reserva', v: sr.id }, { k: 'Data e horário', v: ri.at || '—' }, { k: 'Colaborador', v: ri.by || 'Não informado' }, { k: 'Identificação', v: ri.method || '—' }],
+      lists: [{ title: 'Produtos entregues', items: sr.products.map(x => ({ k: x.name + ' — ' + x.size, v: plural(x.qty, 'un.', 'un.'), img: x.img, hasImg: !!x.img })) }, { title: 'Doações registradas', items: consolidate(sr).map(d => ({ k: d.type + ' — ' + d.spec, v: plural(d.qty, d.unit, d.unitPl) })) }].filter(l => l.items.length),
+      actions: [A('Realizar nova consulta', nova, true), ...(multi ? [A('Consultar outras reservas', toList)] : []), A('Reportar ocorrência', occ('Reserva já retirada'), false, 'off')] }; }
+    else if (k === 'cancelada' && sr) fs = { ...fs, ...tone('error'), title: 'Reserva cancelada', text: 'Esta reserva foi cancelada e não está disponível para retirada.', hasRows: true, rows: [{ k: 'Reserva', v: sr.id }, { k: 'Cancelada em', v: sr.cancelledAt }, { k: 'Motivo', v: sr.cancelReason }], actions: [A('Realizar nova consulta', nova, true), ...(multi ? [A('Consultar outras reservas', toList)] : []), A('Reportar ocorrência', occ('Dados divergentes'), false, 'off')] };
+    else if (k === 'expirada' && sr) fs = { ...fs, ...tone('neutral'), title: 'Reserva expirada', text: 'O período de retirada foi encerrado e esta reserva não está mais disponível para atendimento.', hasRows: true, rows: [{ k: 'Reserva', v: sr.id }, { k: 'Prazo de retirada', v: 'Até ' + sr.deadline }], actions: [A('Realizar nova consulta', nova, true), A('Reportar ocorrência', occ('Outro'), false, 'off')] };
+    else if (k === 'bloqueada' && sr) fs = { ...fs, ...tone('warning'), title: 'Retirada bloqueada por elegibilidade', text: sr.eligibility + ' A situação é informada pelo Appai Digital e não pode ser alterada pelo App Presença.', hasRows: true, rows: [{ k: 'Reserva', v: sr.id }, { k: 'Atividade vinculada', v: ev.activity || '—' }, { k: 'Inscrição', v: sr.inscription }], actions: [A('Realizar nova consulta', nova, true), A('Reportar ocorrência', occ('Dados divergentes'), false, 'off')] };
+    const tf = this.feiraTotals();
+    return { fp, fr, fc, rs, fs, tf };
+  }
+  totals() {
+    const c = this.state.confirmed, n = Object.keys(c).length;
+    const ins = 150, pres = 89 + n;
+    return { inscritos: ins, presentes: pres, pct: Math.round(pres / ins * 100) + '%',
+      cats: [
+        { label: 'Ingresso Diferenciado', inscritos: 50, presentes: 29 + (c.joao ? 1 : 0) + (c.marina ? 1 : 0) },
+        { label: 'Idoso', inscritos: 15, presentes: 9 + (c.maria ? 1 : 0) },
+        { label: 'Infantil', inscritos: 15, presentes: 7 },
+      ],
+      pcdTotal: 20,
+      pcd: [{ label: 'Deficiência Física', inscritos: 8, presentes: 7 + (c.marco ? 1 : 0) }, { label: 'Deficiência Visual', inscritos: 12, presentes: 5 }] };
+  }
+
+  renderVals() {
+    const s = this.state, kit = this.kit(), isFeira = this.feira();
+    const is = {}; is[s.screen] = true;
+    const fv = this.feiraVals();
+    const ev = EVENTS.find(e => e.id === s.eventId) || EVENTS[0];
+    const visible = EVENTS.filter(e => e.day === s.tab).sort((a, b) => this.props.eventMode === 'feira' ? (b.mode === 'feira') - (a.mode === 'feira') : 0);
+    const feiraStatus = (e) => e.phase === 'aberta' ? ['Liberado para retirada de produtos', 'var(--status-success-500)'] : e.phase === 'encerrada' ? ['Atendimento encerrado em ' + e.date, 'var(--neutral-800)'] : ['Retiradas serão liberadas às ' + e.release, 'var(--status-warning-700)'];
+    const fam = s.familyList || [];
+    const setores = [...new Set(fam.map(m => m.setor))];
+    const groups = setores.map(setor => ({ setor, members: fam.filter(m => m.setor === setor).map(m => ({
+      ...m, titular: !!m.titular, diferenciado: !!m.diferenciado, pcd: !!m.pcd, acompanhantes: m.acompanhantes || 0,
+      expanded: !!s.expanded[m.id], rot: s.expanded[m.id] ? '180deg' : '0deg',
+      switchType: s.family[m.id] ? 'on' : 'off',
+      onToggle: () => { if (s.confirmed[m.id]) return; this.setState(st => ({ family: { ...st.family, [m.id]: !st.family[m.id] } })); },
+      onExpand: () => this.setState(st => ({ expanded: { ...st.expanded, [m.id]: !st.expanded[m.id] } })),
+    })) }));
+    const pending = Object.keys(s.family).filter(k => s.family[k] && !s.confirmed[k]).length;
+    const doneFam = fam.filter(m => s.confirmed[m.id]).length;
+    const dark = s.screen === 'scanner' || s.screen === 'confirmado' || s.screen === 'login';
+    const p = s.person || DB.maria;
+    const modal = s.modal ? { ...s.modal, hasRows: !!(s.modal.rows && s.modal.rows.length), rows: s.modal.rows || [], isPrimary: !!s.modal.primary, isGhost: !s.modal.primary, hasAction2: !!s.modal.action2, tint: s.modal.kind === 'error' ? 'var(--status-error-100)' : 'var(--status-success-100)', color: s.modal.kind === 'error' ? 'var(--status-error-500)' : 'var(--status-success-500)', isError: s.modal.kind === 'error', isSuccess: s.modal.kind !== 'error' } : {};
+    const fill = (v) => () => this.setState({ query: v, notFound: false });
+    return {
+      is, statusColor: dark ? 'var(--neutral-0)' : 'var(--neutral-900)', homeBarColor: s.screen === 'scanner' ? 'var(--neutral-0)' : 'var(--neutral-500)',
+      noop: (e) => e.preventDefault(), stop: (e) => e.stopPropagation(),
+      user: s.user, pass: s.pass, loginErr: s.loginErr,
+      userBorder: s.loginErr && !s.user.trim() ? 'var(--status-error-500)' : 'var(--neutral-400)',
+      passBorder: s.loginErr && !s.pass.trim() ? 'var(--status-error-500)' : 'var(--neutral-400)',
+      passType: s.showPass ? 'text' : 'password', showPass: s.showPass, hidePass: !s.showPass,
+      onUser: (e) => this.setState({ user: e.target.value }), onPass: (e) => this.setState({ pass: e.target.value }),
+      onLoginKey: (e) => { if (e.key === 'Enter') this.doLogin(); },
+      togglePass: () => this.setState({ showPass: !s.showPass }), toggleKeep: () => this.setState({ keep: !s.keep }), keepType: s.keep ? 'on' : 'off',
+      doLogin: this.doLogin, ssoLogin: () => this.wait('Conectando ao Acesso APPAI...', 900, () => this.go(this.state.termsAccepted ? 'eventos' : 'termos')), logout: this.logout,
+      termsParas: LOREM, termsType: s.termsChecked ? 'on' : 'off', termsBtnState: s.termsChecked ? 'default' : 'disabled',
+      toggleTerms: () => this.setState({ termsChecked: !s.termsChecked }),
+      acceptTerms: () => { if (this.state.termsChecked) this.go('eventos', { termsAccepted: true }); },
+      tabs: [['hoje', 'Hoje'], ['amanha', 'Amanhã']].map(([id, label]) => ({ label, bg: s.tab === id ? 'var(--brand-primary-500)' : 'transparent', color: s.tab === id ? 'var(--neutral-0)' : 'var(--neutral-900)', onClick: () => this.setState({ tab: id }) })),
+      visibleEvents: visible.map(e => { const fe = e.mode === 'feira', fst = fe ? feiraStatus(e) : null; return { ...e, isFeira: fe, hasActivity: !!e.activity, activity: e.activity || '', opacity: e.open ? 1 : 0.5, cursor: e.open || fe ? 'pointer' : 'default',
+        statusColor: fe ? fst[1] : e.open ? 'var(--status-success-500)' : 'var(--status-warning-700)',
+        statusText: fe ? fst[0] : e.open ? (this.props.eventMode === 'kit' ? 'Liberado para entrega de kit' : 'Liberado para marcar presença') : 'Evento será liberado às ' + e.release,
+        onClick: () => { if (e.open || fe) this.go('evento', { eventId: e.id, fPerson: null, fResId: null, fStatus: null, query: '', notFound: false }); } }; }),
+      noEvents: visible.length === 0,
+      event: isFeira ? { ...ev, isFeira: true, hasActivity: !!ev.activity, activity: ev.activity || '', inscriptionNote: ev.requiresInscription ? ' · exige inscrição' : '', statusText: feiraStatus(ev)[0], statusColor: feiraStatus(ev)[1], primaryState: ev.open ? 'default' : 'disabled' }
+        : { ...ev, isFeira: false, hasActivity: false, statusText: kit ? 'Liberado para entrega de kit' : 'Liberado para marcar presença', statusColor: 'var(--status-success-500)', primaryState: 'default' },
+      goPrimary: () => { if (isFeira && !ev.open) return; this.go('scanner'); },
+      ...fv, modalAction2: this.modalAction2, btnFull: BTN_FULL,
+      totaisTitle: isFeira ? 'Totalizadores — Feira Solidária' : 'Totalizadores', totalsIsFeira: isFeira, totalsIsDefault: !isFeira,
+      testDataLabel: isFeira ? 'Cenários de homologação:' : 'Dados de teste:',
+      occCtx: { has: isFeira, rows: [{ k: 'Feira', v: ev.title }, ...(s.fPerson ? [{ k: 'Associado', v: s.fPerson.name + ' · ' + s.fPerson.matricula }] : []), ...(s.fResId ? [{ k: 'Reserva', v: s.fResId }] : []), { k: 'Colaborador', v: this.colab() }, { k: 'Data e horário', v: ev.date + ' às ' + nowHM() }] },
+      copy: isFeira ? { primaryAction: 'Realizar Retirada', scanTitle: 'Leia o QR Code para realizar a retirada', hasScanHint: true, scanHint: 'Identifique o associado para consultar os produtos reservados e as doações necessárias.', buscaTitle: 'Realizar Retirada' } : kit
+        ? { primaryAction: 'Entregar Kit', scanTitle: 'Leia o QR Code para Entregar o Kit', buscaTitle: 'Entregar Kit', familiaTitle: 'Retirada Familiar', familiaHeading: 'Retirada via Pesquisa', familiaHelp: 'Confira com o associado quais familiares estão retirando o kit. Marque apenas quem está presente.', familiaCta: 'Confirmar Entrega' }
+        : { primaryAction: 'Marcar Presença', scanTitle: 'Leia o QR Code para Marcar Presença', buscaTitle: 'Marcar Presença', familiaTitle: 'Marcar Presença - Família', familiaHeading: 'Presença via Pesquisa', familiaHelp: 'Confira com o associado se a lista de familiares abaixo está correta. Caso algum familiar não esteja presente, desmarque-o.', familiaCta: 'Confirmar Presença' },
+      goEventos: () => this.go('eventos'), goEvento: () => this.go('evento'), goScanner: () => this.go('scanner'),
+      goBusca: () => this.go('busca', { notFound: false }),
+      goTotais: () => this.go('totais', { totFrom: s.screen }), backFromTotais: () => this.go(s.totFrom || 'evento'),
+      goOcorrencia: () => this.go('ocorrencia', isFeira ? { occFrom: s.screen, occMotivo: s.screen === 'feiraRetirada' ? '' : s.occMotivo } : { occFrom: s.screen }), backFromOcc: () => this.go(s.occFrom || 'scanner'),
+      backToStart: () => this.go('scanner', { query: '', notFound: false }),
+      scan: this.scan, scanLine: React.createElement('span', { style: { position: 'absolute', left: 14, right: 14, height: 2, borderRadius: 2, background: 'var(--brand-primary-500)', boxShadow: '0 0 12px var(--brand-primary-400)', animation: 'scanline 2.4s ease-in-out infinite' } }),
+      query: s.query, onQuery: (e) => this.setState({ query: e.target.value, notFound: false }), onQueryKey: (e) => { if (e.key === 'Enter') this.search(); },
+      search: this.search, notFound: s.notFound,
+      showTestData: this.props.showTestData ?? true,
+      testData: isFeira ? FEIRA_TESTS.map(([v, l]) => ({ label: l, onClick: fill(v) })) : [{ label: '123.456.789-00 · individual', onClick: fill('123.456.789-00') }, { label: '987.654.321-00 · família', onClick: fill('987.654.321-00') }, { label: '000.000.000-00 · não encontrado', onClick: fill('000.000.000-00') }],
+      groups, confirmFamily: this.confirmFamily, familyBtnState: pending ? 'default' : 'disabled',
+      selectedLabel: pending ? pending + (pending === 1 ? ' familiar selecionado' : ' familiares selecionados') : (doneFam ? doneFam + ' já confirmado(s). Selecione os demais.' : 'Selecione ao menos um familiar'),
+      kitPick: s.kitPick, closeKitPick: () => this.setState({ kitPick: false }),
+      pickIndividual: () => this.go('kit', { kitPick: false }),
+      pickFamiliar: () => this.openFamily(p),
+      kitItems: [{ item: 'Camiseta', qty: 1 }, { item: 'Boné', qty: 1 }, { item: 'Chip', qty: 1 }], deliverKit: this.deliverKit,
+      person: { ...p, pcdLabel: p.pcd ? 'Sim' : 'Não', tags: p.tags || [] },
+      viaLabel: s.via === 'qr' ? 'Presença via QR Code' : 'Presença via Pesquisa', alreadyConfirmed: s.already, confirmedAt: s.confirmedAt,
+      motivos: isFeira ? FEIRA_MOTIVOS : MOTIVOS, occMotivo: s.occMotivo, occDesc: s.occDesc, descCount: s.occDesc.length,
+      motivoColor: s.occMotivo ? 'var(--neutral-900)' : 'var(--neutral-500)',
+      onMotivo: (e) => this.setState({ occMotivo: e.target.value }), onDesc: (e) => this.setState({ occDesc: e.target.value }),
+      occBtnState: s.occMotivo ? 'default' : 'disabled', submitOcc: this.submitOcc,
+      totals: this.totals(),
+      hasModal: !!s.modal, modal, modalAction: this.modalAction,
+      loading: s.loading, loadingText: s.loadingText,
+      spinner: React.createElement('span', { style: { width: 44, height: 44, borderRadius: '50%', border: '4px solid var(--brand-primary-100)', borderTopColor: 'var(--brand-primary-500)', animation: 'spin .8s linear infinite', display: 'block' } }),
+    };
+  }
+}
+</script>
+</body>
+</html>

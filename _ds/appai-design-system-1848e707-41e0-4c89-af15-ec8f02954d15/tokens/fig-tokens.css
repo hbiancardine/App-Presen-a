@@ -1,0 +1,362 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --accent-background-bg-subtle-01-2: var(--purple-1); /* @kind color */
+  --accent-background-bg-subtle-01: var(--brand-primary-100); /* @kind color */
+  --accent-background-bg-subtle-02-2: var(--purple-2); /* @kind color */
+  --accent-background-bg-subtle-02: var(--brand-primary-200); /* @kind color */
+  --accent-background-bg-tint-01: var(--brand-primary-500); /* @kind color */
+  --accent-background-bg-tint-hover: var(--brand-primary-600); /* @kind color */
+  --accent-background-bg-tint-pressed: var(--brand-primary-700); /* @kind color */
+  --accent-border-border-subtle-enabled: var(--brand-primary-500); /* @kind color */
+  --accent-border-border-subtle-hover: var(--brand-primary-600); /* @kind color */
+  --accent-border-border-subtle-pressed: var(--brand-primary-700); /* @kind color */
+  --accent-disabled-fg-disabled: var(--alpha-purple-11); /* @kind color */
+  --accent-foreground-fg-high-contrast: var(--brand-primary-700); /* @kind color */
+  --accent-foreground-fg-low-contrast-2: var(--purple-11); /* @kind color */
+  --accent-foreground-fg-low-contrast: var(--brand-primary-400); /* @kind color */
+  --accent-foreground-fg-medium-contrast: var(--brand-primary-500); /* @kind color */
+  --alpha-purple-11: rgba(105,24,209,0.32); /* @kind color */
+  --black-1: rgba(13,13,13,0.04); /* @kind color */
+  --brand-primary-100: rgb(251,232,220); /* @kind color */
+  --brand-primary-200: rgb(244,193,164); /* @kind color */
+  --brand-primary-300: rgb(236,154,108); /* @kind color */
+  --brand-primary-400: rgb(228,115,58); /* @kind color */
+  --brand-primary-500: rgb(220,100,19); /* @kind color */
+  --brand-primary-600: rgb(197,85,15); /* @kind color */
+  --brand-primary-700: rgb(158,67,12); /* @kind color */
+  --brand-secondary-100: rgb(228,230,235); /* @kind color */
+  --brand-secondary-200: rgb(194,199,209); /* @kind color */
+  --brand-secondary-300: rgb(159,165,183); /* @kind color */
+  --brand-secondary-400: rgb(107,114,137); /* @kind color */
+  --brand-secondary-500: rgb(60,66,82); /* @kind color */
+  --brand-secondary-600: rgb(47,52,66); /* @kind color */
+  --brand-secondary-700: rgb(35,39,51); /* @kind color */
+  --color-grey-33: rgb(85,85,85); /* @kind color */
+  --color-grey-90: rgb(229,229,229); /* @kind color */
+  --color-spring-green-30: rgb(18,135,61); /* @kind color */
+  --color-violet-43: rgb(113,10,209); /* @kind color */
+  --color-white-solid: rgb(255,255,255); /* @kind color */
+  --error-background-bg-subtle-01: var(--status-error-100); /* @kind color */
+  --error-background-bg-subtle-02: var(--status-error-300); /* @kind color */
+  --error-background-bg-tint-01: var(--status-error-500); /* @kind color */
+  --error-background-bg-tint-02: var(--status-error-600); /* @kind color */
+  --error-background-bg-tint-03: var(--status-error-700); /* @kind color */
+  --error-border-border-subtle-enabled: var(--status-error-500); /* @kind color */
+  --error-border-border-subtle-hover: var(--status-error-600); /* @kind color */
+  --error-border-border-subtle-pressed: var(--status-error-700); /* @kind color */
+  --error-foreground-fg-high-contrast: var(--status-error-700); /* @kind color */
+  --error-foreground-fg-medium-contrast: var(--status-error-500); /* @kind color */
+  --family-body: "Inter"; /* @kind font */
+  --family-heading: "Inter"; /* @kind font */
+  --font-family-family: "Roboto Condensed";
+  --font-family-font-1: "DM Sans";
+  --font-family-text: "Inter";
+  --font-size-14: 14;
+  --font-size-16: 16;
+  --font-size-18: 18;
+  --font-size-heading-lg: var(--units-48);
+  --font-size-heading-md: var(--units-40);
+  --font-size-heading-sm: var(--units-32);
+  --font-size-heading-xl: var(--units-56);
+  --font-size-heading-xs: var(--units-24);
+  --font-size-heading-xxl: var(--units-64);
+  --font-size-heading-xxs: var(--units-20);
+  --font-size-text-lg: var(--units-18);
+  --font-size-text-md: var(--units-16);
+  --font-size-text-sm: var(--units-14);
+  --font-size-text-xl: var(--units-20);
+  --font-size-text-xs: var(--units-12);
+  --font-sizes-text-md: var(--units-14-2);
+  --font-weight-400: 400;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+  --font-weight-bold: 700;
+  --font-weight-medium-2: 500;
+  --font-weight-medium: 500;
+  --font-weight-regular-2: 400;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --gap-4xl: var(--units-72);
+  --gap-5xl: var(--units-80);
+  --gap-6xl: var(--units-248);
+  --gap-lg: var(--units-20);
+  --gap-md: var(--units-16);
+  --gap-none: var(--units-0);
+  --gap-sm: var(--units-12);
+  --gap-xl: var(--units-24);
+  --gap-xs: var(--units-8);
+  --gap-xxl: var(--units-32);
+  --gap-xxs: var(--units-4);
+  --gap-xxxl: var(--units-64);
+  --gray-11: rgb(92,95,102); /* @kind color */
+  --gray-12: rgb(32,34,36); /* @kind color */
+  --gray-1: rgb(246,246,249); /* @kind color */
+  --gray-6: rgb(221,221,227); /* @kind color */
+  --info-background-bg-subtle-01: var(--status-info-100); /* @kind color */
+  --info-background-bg-subtle-02: var(--status-info-300); /* @kind color */
+  --info-background-bg-tint: var(--status-info-500); /* @kind color */
+  --info-border-border-subtle-enabled: var(--status-info-500); /* @kind color */
+  --info-border-border-subtle-hover: var(--status-info-600); /* @kind color */
+  --info-border-border-subtle-pressed: var(--status-info-700); /* @kind color */
+  --info-foreground-fg-high-contrast: var(--status-info-700); /* @kind color */
+  --info-foreground-fg-medium-contrast: var(--status-info-500); /* @kind color */
+  --item-spacing-0: 0; /* @kind spacing */
+  --item-spacing-12: 12; /* @kind spacing */
+  --item-spacing-6: 6; /* @kind spacing */
+  --item-spacing-xs-2: 8; /* @kind spacing */
+  --item-spacing-xs: 8; /* @kind spacing */
+  --letter-spacing-0-45: -0.45; /* @kind other */
+  --line-height-20: 20; /* @kind other */
+  --line-height-24-75: 24.75; /* @kind other */
+  --neutral-0: rgb(255,255,255); /* @kind color */
+  --neutral-100-2: rgb(242,245,248); /* @kind color */
+  --neutral-100: rgb(238,238,238); /* @kind color */
+  --neutral-200: rgb(238,240,242); /* @kind color */
+  --neutral-25: rgba(51,51,51,0.05); /* @kind color */
+  --neutral-300: rgb(217,217,217); /* @kind color */
+  --neutral-400: rgb(206,212,218); /* @kind color */
+  --neutral-500: rgb(155,155,155); /* @kind color */
+  --neutral-50: rgb(251,251,250); /* @kind color */
+  --neutral-600: rgb(103,107,105); /* @kind color */
+  --neutral-700: rgb(102,102,102); /* @kind color */
+  --neutral-800: rgb(73,80,87); /* @kind color */
+  --neutral-900: rgb(51,51,51); /* @kind color */
+  --neutral-background-bg-opacity: rgba(35,39,51,0.05); /* @kind color */
+  --neutral-background-bg-subtle-01-2: var(--gray-1); /* @kind color */
+  --neutral-background-bg-subtle-01: var(--neutral-50); /* @kind color */
+  --neutral-background-bg-subtle-02: var(--neutral-0); /* @kind color */
+  --neutral-background-bg-subtle-03: var(--neutral-200); /* @kind color */
+  --neutral-background-bg-subtle-hover: var(--neutral-100-2); /* @kind color */
+  --neutral-background-bg-subtle-pressed: var(--neutral-300); /* @kind color */
+  --neutral-background-bg-tint-01: var(--neutral-400); /* @kind color */
+  --neutral-background-bg-tint-02: var(--neutral-500); /* @kind color */
+  --neutral-border-border-subtle-enabled: var(--gray-6); /* @kind color */
+  --neutral-border-border-subtle-hover: var(--neutral-400); /* @kind color */
+  --neutral-border-border-subtle-pressed: var(--neutral-500); /* @kind color */
+  --neutral-border-border-tint-enabled: var(--neutral-300); /* @kind color */
+  --neutral-disabled-bg-disabled-01: var(--neutral-400); /* @kind color */
+  --neutral-disabled-bg-disabled-02: var(--neutral-200); /* @kind color */
+  --neutral-disabled-fg-disabled-01: var(--neutral-200); /* @kind color */
+  --neutral-disabled-fg-disabled-02: var(--neutral-400); /* @kind color */
+  --neutral-foreground-fg-high-contrast-2: var(--gray-12); /* @kind color */
+  --neutral-foreground-fg-high-contrast: var(--neutral-900); /* @kind color */
+  --neutral-foreground-fg-inverse: var(--neutral-0); /* @kind color */
+  --neutral-foreground-fg-low-contrast-2: var(--gray-11); /* @kind color */
+  --neutral-foreground-fg-low-contrast: var(--neutral-500); /* @kind color */
+  --neutral-foreground-fg-medium-contrast: var(--neutral-600); /* @kind color */
+  --opacity-100: 100; /* @kind other */
+  --overlays-overlay-black-1: var(--black-1); /* @kind color */
+  --padding-desktop: var(--units-150);
+  --padding-lg-2: var(--units-16-2);
+  --padding-lg: var(--units-24);
+  --padding-md-2: var(--units-12-2);
+  --padding-md: var(--units-20);
+  --padding-mobile: var(--units-16);
+  --padding-none-2: var(--units-0-2);
+  --padding-none: var(--units-0);
+  --padding-sm: var(--units-16);
+  --padding-xl: var(--units-32);
+  --padding-xs: var(--units-8);
+  --padding-xxl: var(--units-40);
+  --padding-xxll: var(--units-64);
+  --padding-xxs: var(--units-4);
+  --pill: var(--units-999-2);
+  --pillar-education-100: rgb(247,239,196); /* @kind color */
+  --pillar-education-300: rgb(238,219,122); /* @kind color */
+  --pillar-education-500: rgb(217,173,14); /* @kind color */
+  --pillar-education-700: rgb(176,140,11); /* @kind color */
+  --pillar-health-100: rgb(230,241,215); /* @kind color */
+  --pillar-health-300: rgb(187,217,140); /* @kind color */
+  --pillar-health-500: rgb(148,195,86); /* @kind color */
+  --pillar-health-700: rgb(111,158,62); /* @kind color */
+  --pillar-leisure-100: rgb(227,239,250); /* @kind color */
+  --pillar-leisure-200: rgb(191,216,242); /* @kind color */
+  --pillar-leisure-300: rgb(143,188,230); /* @kind color */
+  --pillar-leisure-400: rgb(79,142,208); /* @kind color */
+  --pillar-leisure-500: rgb(25,97,172); /* @kind color */
+  --pillar-leisure-600: rgb(21,79,140); /* @kind color */
+  --pillar-leisure-700: rgb(16,61,108); /* @kind color */
+  --pillar-ppp-100: rgb(243,232,255); /* @kind color */
+  --pillar-ppp-200: rgb(217,184,255); /* @kind color */
+  --pillar-ppp-300: rgb(181,123,255); /* @kind color */
+  --pillar-ppp-400: rgb(145,64,245); /* @kind color */
+  --pillar-ppp-500: rgb(113,10,209); /* @kind color */
+  --pillar-ppp-600: rgb(94,8,176); /* @kind color */
+  --pillar-ppp-700: rgb(74,6,141); /* @kind color */
+  --pillar-social-100: rgb(250,214,211); /* @kind color */
+  --pillar-social-300: rgb(240,140,131); /* @kind color */
+  --pillar-social-500: rgb(234,80,69); /* @kind color */
+  --pillar-social-700: rgb(195,62,53); /* @kind color */
+  --pillars-education-background-bg-hover: var(--status-warning-300); /* @kind color */
+  --pillars-education-background-bg-pressed: var(--status-warning-500); /* @kind color */
+  --pillars-education-background-bg-subtle: var(--pillar-education-100); /* @kind color */
+  --pillars-education-border-border-subtle-enabled: var(--pillar-education-500); /* @kind color */
+  --pillars-education-border-border-subtle-hover: var(--pillar-education-700); /* @kind color */
+  --pillars-education-foreground-fg-high-contrast: var(--pillar-education-700); /* @kind color */
+  --pillars-education-foreground-fg-medium-contrast: var(--pillar-education-500); /* @kind color */
+  --pillars-health-background-bg-hover: var(--pillar-health-300); /* @kind color */
+  --pillars-health-background-bg-pressed: var(--pillar-health-500); /* @kind color */
+  --pillars-health-background-bg-subtle: var(--pillar-health-100); /* @kind color */
+  --pillars-health-border-border-subtle-enabled: var(--pillar-health-500); /* @kind color */
+  --pillars-health-border-border-subtle-hover: var(--pillar-health-700); /* @kind color */
+  --pillars-health-foreground-fg-high-contrast: var(--pillar-health-700); /* @kind color */
+  --pillars-health-foreground-fg-medium-contrast: var(--pillar-health-500); /* @kind color */
+  --pillars-leisure-background-bg-subtle-01: var(--pillar-leisure-100); /* @kind color */
+  --pillars-leisure-background-bg-subtle-02: var(--pillar-leisure-200); /* @kind color */
+  --pillars-leisure-background-bg-tint-hover: var(--pillar-leisure-600); /* @kind color */
+  --pillars-leisure-background-bg-tint-pressed: var(--pillar-leisure-700); /* @kind color */
+  --pillars-leisure-background-bg-tint: var(--pillar-leisure-500); /* @kind color */
+  --pillars-leisure-border-border-subtle-enabled: var(--pillar-leisure-300); /* @kind color */
+  --pillars-leisure-border-border-subtle-hover: var(--pillar-leisure-400); /* @kind color */
+  --pillars-leisure-foreground-fg-high-contrast: var(--pillar-leisure-700); /* @kind color */
+  --pillars-leisure-foreground-fg-low-contrast: var(--pillar-leisure-400); /* @kind color */
+  --pillars-leisure-foreground-fg-medium-contrast: var(--pillar-leisure-500); /* @kind color */
+  --pillars-ppp-background-bg-hover: var(--pillar-ppp-200); /* @kind color */
+  --pillars-ppp-background-bg-pressed: var(--pillar-ppp-300); /* @kind color */
+  --pillars-ppp-background-bg-subtle: var(--pillar-ppp-100); /* @kind color */
+  --pillars-ppp-border-border-subtle-enabled: var(--pillar-ppp-300); /* @kind color */
+  --pillars-ppp-border-border-subtle-hover: var(--pillar-ppp-400); /* @kind color */
+  --pillars-ppp-foreground-fg-high-contrast: var(--pillar-ppp-400); /* @kind color */
+  --pillars-ppp-foreground-fg-medium-contrast: var(--pillar-ppp-300); /* @kind color */
+  --pillars-social-background-bg-hover: var(--pillar-social-300); /* @kind color */
+  --pillars-social-background-bg-pressed: var(--pillar-social-500); /* @kind color */
+  --pillars-social-background-bg-subtle: var(--pillar-social-100); /* @kind color */
+  --pillars-social-border-border-subtle-enabled: var(--pillar-social-500); /* @kind color */
+  --pillars-social-border-border-subtle-hover: var(--pillar-social-700); /* @kind color */
+  --pillars-social-foreground-fg-high-contrast: var(--pillar-social-700); /* @kind color */
+  --pillars-social-foreground-fg-medium-contrast: var(--pillar-social-500); /* @kind color */
+  --purple-11: rgb(105,24,209); /* @kind color */
+  --purple-1: rgb(249,245,255); /* @kind color */
+  --purple-2: rgb(237,225,254); /* @kind color */
+  --radius-4: var(--units-4-3);
+  --radius-6: 6;
+  --radius-8: 8;
+  --radius-full-2: var(--units-999);
+  --radius-full: 999;
+  --radius-lg: var(--units-20);
+  --radius-md: var(--units-16);
+  --radius-none: var(--units-0);
+  --radius-sm: var(--units-8);
+  --radius-xl: var(--units-24);
+  --radius-xs-2: var(--units-6-2);
+  --radius-xs: var(--units-4);
+  --radius-xxs: var(--units-4-2);
+  --size-16: 16;
+  --size-24: 24;
+  --spacing-20: 20;
+  --status-error-100: rgb(248,215,218); /* @kind color */
+  --status-error-300: rgb(239,138,148); /* @kind color */
+  --status-error-500: rgb(220,53,69); /* @kind color */
+  --status-error-50: rgb(253,237,238); /* @kind color */
+  --status-error-600: rgb(193,47,61); /* @kind color */
+  --status-error-700: rgb(159,37,50); /* @kind color */
+  --status-info-100: rgb(214,233,255); /* @kind color */
+  --status-info-300: rgb(111,174,255); /* @kind color */
+  --status-info-500: rgb(0,123,255); /* @kind color */
+  --status-info-50: rgb(237,245,255); /* @kind color */
+  --status-info-600: rgb(0,106,224); /* @kind color */
+  --status-info-700: rgb(0,82,173); /* @kind color */
+  --status-success-100: rgb(214,240,218); /* @kind color */
+  --status-success-300: rgb(106,211,122); /* @kind color */
+  --status-success-500: rgb(0,155,16); /* @kind color */
+  --status-success-50: rgb(237,248,240); /* @kind color */
+  --status-success-600: rgb(0,134,14); /* @kind color */
+  --status-success-700: rgb(0,109,11); /* @kind color */
+  --status-warning-100: rgb(250,241,209); /* @kind color */
+  --status-warning-300: rgb(236,205,117); /* @kind color */
+  --status-warning-500: rgb(226,185,59); /* @kind color */
+  --status-warning-50: rgb(254,248,230); /* @kind color */
+  --status-warning-600: rgb(207,168,50); /* @kind color */
+  --status-warning-700: rgb(184,148,46); /* @kind color */
+  --stroke-weight-1-2: 1; /* @kind other */
+  --stroke-weight-1-33: 1.333; /* @kind other */
+  --stroke-weight-1: 1; /* @kind other */
+  --success-background-bg-subtle-01: var(--status-success-100); /* @kind color */
+  --success-background-bg-subtle-02: var(--status-success-300); /* @kind color */
+  --success-background-bg-tint: var(--status-success-500); /* @kind color */
+  --success-border-border-subtle-enabled: var(--status-success-500); /* @kind color */
+  --success-border-border-subtle-hover: var(--status-success-600); /* @kind color */
+  --success-border-border-subtle-pressed: var(--status-success-700); /* @kind color */
+  --success-foreground-fg-high-contrast: var(--status-success-700); /* @kind color */
+  --success-foreground-fg-medium-contrast: var(--status-success-500); /* @kind color */
+  --units-0-2: 0; /* @kind spacing */
+  --units-0: 0; /* @kind spacing */
+  --units-10: 10; /* @kind spacing */
+  --units-12-2: 12; /* @kind spacing */
+  --units-12: 12; /* @kind spacing */
+  --units-14-2: 14; /* @kind spacing */
+  --units-14: 14; /* @kind spacing */
+  --units-150: 150; /* @kind spacing */
+  --units-16-2: 16; /* @kind spacing */
+  --units-16: 16; /* @kind spacing */
+  --units-18: 18; /* @kind spacing */
+  --units-20: 20; /* @kind spacing */
+  --units-248: 248; /* @kind spacing */
+  --units-24: 24; /* @kind spacing */
+  --units-28: 28; /* @kind spacing */
+  --units-2: 2; /* @kind spacing */
+  --units-32: 32; /* @kind spacing */
+  --units-36: 36; /* @kind spacing */
+  --units-4-2: 4; /* @kind spacing */
+  --units-4-3: 4; /* @kind spacing */
+  --units-40: 40; /* @kind spacing */
+  --units-48: 48; /* @kind spacing */
+  --units-4: 4; /* @kind spacing */
+  --units-56: 56; /* @kind spacing */
+  --units-6-2: 6; /* @kind spacing */
+  --units-64: 64; /* @kind spacing */
+  --units-6: 6; /* @kind spacing */
+  --units-72: 72; /* @kind spacing */
+  --units-8-2: 8; /* @kind spacing */
+  --units-80: 80; /* @kind spacing */
+  --units-88: 88; /* @kind spacing */
+  --units-8: 8; /* @kind spacing */
+  --units-96: 96; /* @kind spacing */
+  --units-999-2: 999; /* @kind spacing */
+  --units-999: 999; /* @kind spacing */
+  --units-none: 0; /* @kind spacing */
+  --warning-background-bg-subtle-01: var(--status-warning-100); /* @kind color */
+  --warning-background-bg-subtle-02: var(--status-warning-300); /* @kind color */
+  --warning-background-bg-tint: var(--status-warning-500); /* @kind color */
+  --warning-border-border-subtle-enabled: var(--status-warning-500); /* @kind color */
+  --warning-border-border-subtle-hover: var(--status-warning-600); /* @kind color */
+  --warning-border-border-subtle-pressed: var(--status-warning-700); /* @kind color */
+  --warning-foreground-fg-high-contrast: var(--status-warning-700); /* @kind color */
+  --warning-foreground-fg-medium-contrast: var(--status-warning-500); /* @kind color */
+  --weight-regular: 400;
+  --weight-semibold: 600;
+}
+
+:root[data-mode="mobile"] {
+  --font-family-family: "Roboto Condensed";
+  --font-size-heading-lg: var(--units-32);
+  --font-size-heading-md: var(--units-28);
+  --font-size-heading-sm: var(--units-24);
+  --font-size-heading-xl: var(--units-36);
+  --font-size-heading-xs: var(--units-20);
+  --font-size-heading-xxl: var(--units-40);
+  --font-size-heading-xxs: var(--units-18);
+  --font-size-text-lg: var(--units-16);
+  --font-size-text-md: var(--units-16);
+  --font-size-text-sm: var(--units-14);
+  --font-size-text-xl: var(--units-18);
+  --font-size-text-xs: var(--units-12);
+  --font-weight-bold: 700;
+  --font-weight-medium: 500;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+}
+
+:root[data-theme="dark"], .dark {
+  --alpha-purple-11: rgba(194,147,241,0.32); /* @kind color */
+  --black-1: rgba(252,252,252,0.04); /* @kind color */
+  --gray-11: rgb(173,177,184); /* @kind color */
+  --gray-12: rgb(237,238,240); /* @kind color */
+  --gray-1: rgb(29,29,32); /* @kind color */
+  --gray-6: rgb(60,63,68); /* @kind color */
+  --purple-11: rgb(194,147,241); /* @kind color */
+  --purple-1: rgb(19,8,28); /* @kind color */
+  --purple-2: rgb(40,16,61); /* @kind color */
+}
